@@ -38,6 +38,8 @@ button {
   cursor: pointer;
 }
 
+/* HEADER */
+
 .header {
   height: 72px;
   position: sticky;
@@ -287,26 +289,6 @@ button {
   z-index: 2;
 }
 
-.eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 1.1px;
-  color: #f6d9a2;
-  margin: 0 0 16px;
-}
-
-.eyebrow::before {
-  content: '';
-  width: 9px;
-  height: 9px;
-  border-radius: 100%;
-  background: #f9474b;
-  box-shadow: 0 0 12px #f9474b;
-}
-
 .hero-copy h1 {
   font-size: clamp(35px,4.6vw,66px);
   line-height: .99;
@@ -321,32 +303,14 @@ button {
   margin-top: 6px;
 }
 
-.intro {
-  font-size: clamp(15px,1.4vw,19px);
-  line-height: 1.5;
-  color: #e4e9e5;
-  margin: 0;
-  max-width: 400px;
-}
-
-.range {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  margin: 26px 0 8px;
-  color: #e1e7e4;
-  font-weight: bold;
-}
-
-.range strong {
-  color: #fff;
-  font-size: 23px;
-}
-
 .action {
   margin-top: 21px;
   display: flex;
   align-items: center;
+}
+
+.action[hidden] {
+  display: none !important;
 }
 
 .spin-button {
@@ -377,14 +341,6 @@ button {
   box-shadow: none;
 }
 
-.mini-note {
-  font-size: 12px;
-  color: #e4e9e4;
-  max-width: 330px;
-  margin: 13px 0 0;
-  line-height: 1.45;
-}
-
 /* WHEEL DESIGN */
 
 .wheel-section {
@@ -408,12 +364,17 @@ button {
   position: absolute;
   inset: 0;
   background: linear-gradient(
-    125deg,#fff1b6,#c79037 35%,#ffedb0 60%,#ad7224
+    125deg,
+    #fff1b6,
+    #c79037 35%,
+    #ffedb0 60%,
+    #ad7224
   );
   padding: 11px;
   border: 1px solid #f7dca1;
-  box-shadow: inset 0 0 0 2px #75511f,
-              0 0 0 6px #f5d59812;
+  box-shadow:
+    inset 0 0 0 2px #75511f,
+    0 0 0 6px #f5d59812;
 }
 
 .wheel-disc {
@@ -555,7 +516,7 @@ body.sidebar-collapsed .main {
   margin-left: 0;
 }
 
-/* MOBILE RESPONSIVENESS */
+/* RESPONSIVE DESIGN */
 
 @media(max-width: 1200px) {
   .sidebar {
@@ -678,27 +639,10 @@ body.sidebar-collapsed .main {
     display: contents;
   }
 
-  .eyebrow {
-    justify-content: center;
-    margin: 0;
-    order: 0;
-  }
-
   .hero-copy h1 {
     font-size: clamp(34px,9vw,55px);
     margin: 0;
     order: 1;
-  }
-
-  .intro {
-    font-size: 14px;
-    order: 2;
-  }
-
-  .range {
-    order: 3;
-    margin: 0;
-    justify-content: center;
   }
 
   .wheel-section {
@@ -721,11 +665,6 @@ body.sidebar-collapsed .main {
     width: min(100%,320px);
   }
 
-  .mini-note {
-    order: 6;
-    margin: 0;
-  }
-
   .result-card {
     order: 7;
     margin: 0;
@@ -743,6 +682,7 @@ body.sidebar-collapsed .main {
     transition-duration: .01ms !important;
   }
 }
+
 </style>
 </head>
 
@@ -813,12 +753,14 @@ body.sidebar-collapsed .main {
   </a>
 
   <form class="search" action="index.html" method="get">
+
     <input name="q" type="search"
       placeholder="Search games, videos, live shows...">
 
     <button type="submit" aria-label="Search">
       <svg class="icon"><use href="#i-search"/></svg>
     </button>
+
   </form>
 
   <div class="header-actions">
@@ -901,56 +843,47 @@ body.sidebar-collapsed .main {
 <main class="main">
 
   <nav class="tabs">
+
     <a class="tab" href="index.html">All</a>
     <a class="tab" href="games.html">Games</a>
     <a class="tab" href="halloffame.html">Names</a>
     <a class="tab" href="geography.html">Geography</a>
     <a class="tab" href="guessing-games-live.html">Live Shows</a>
     <a class="tab" href="videos.html">Videos</a>
+
     <a class="tab selected" href="christmas-wheel.html">
       🎄 Christmas
     </a>
+
   </nav>
 
   <section class="game-hero">
 
     <div class="hero-copy">
 
-      <p class="eyebrow">CHRISTMAS GIVEAWAY</p>
-
       <h1>
         Spin the Wheel.
         <span>Win up to $1,000!</span>
       </h1>
 
-      <p class="intro">
-        Give the Christmas wheel a spin and see how much you win.
-      </p>
-
-      <div class="range">
-        <strong>$1</strong>
-        <span>—</span>
-        <strong>$1,000</strong>
-      </div>
-
-      <div class="action">
+      <div class="action" id="spin-action">
 
         <button class="spin-button" id="spin">
+
           <svg class="icon"><use href="#i-gift"/></svg>
+
           <span id="spin-label">Spin the Wheel</span>
+
         </button>
 
       </div>
 
-      <p class="mini-note">
-        One spin and one optional respin.
-        Your second result is final.
-      </p>
-
       <div class="result-card" id="result" aria-live="polite">
 
         <div class="result-label">You won</div>
+
         <div class="result-amount" id="result-amount"></div>
+
         <div class="result-detail">Merry Christmas!</div>
 
       </div>
@@ -1012,7 +945,7 @@ body.sidebar-collapsed .main {
 
 const config = {
 
-  // Alternating LOW and HIGH prizes.
+  // Alternating low and high prizes.
 
   prizes: [
     1,
@@ -1040,24 +973,33 @@ const config = {
     '#14583f'
   ],
 
+  // 20-second wheel animation.
+
   duration: 20000,
+
+  // One initial spin and one respin.
+
   maxSpins: 2,
 
-  storageKey: 'guessinggames.christmas-wheel.2026.spins.v2',
+  // Wait 10 seconds after the prize is revealed.
 
-  previousStorageKey:
-    'guessinggames.christmas-wheel.2026.spins.v1',
+  respinDelay: 10000,
 
-  previousPrizes:
-    [1, 5, 10, 25, 50, 100, 200, 500, 750, 1000]
+  // New storage key resets the previous wheel.
+
+  storageKey: 'guessinggames.christmas-wheel.2026.spins.v3'
 
 };
 
 const wheel = document.getElementById('wheel');
 const svg = document.getElementById('wheel-svg');
+
 const spinButton = document.getElementById('spin');
+const spinAction = document.getElementById('spin-action');
 const spinLabel = document.getElementById('spin-label');
+
 const status = document.getElementById('status');
+
 const result = document.getElementById('result');
 const resultAmount = document.getElementById('result-amount');
 
@@ -1070,9 +1012,12 @@ const reducedMotion = window.matchMedia(
 
 let rotation = 0;
 let spinning = false;
+let respinTimer = null;
 
 function formatMoney(n) {
+
   return '$' + n.toLocaleString('en-US');
+
 }
 
 function createSVG(tag, attributes, content) {
@@ -1080,11 +1025,15 @@ function createSVG(tag, attributes, content) {
   const node = document.createElementNS(ns, tag);
 
   Object.entries(attributes).forEach(([key, value]) => {
+
     node.setAttribute(key, value);
+
   });
 
   if (content !== undefined) {
+
     node.textContent = content;
+
   }
 
   return node;
@@ -1102,7 +1051,7 @@ function polar(angle, radius) {
 
 }
 
-/* GENERATE WHEEL SEGMENTS */
+/* CREATE WHEEL SEGMENTS */
 
 config.prizes.forEach((prize, index) => {
 
@@ -1191,61 +1140,55 @@ function randomPrize(max) {
 
 }
 
-/* BROWSER SPIN LIMIT */
+/* PERSISTENT SPIN STATE */
 
-function readHistory() {
+function readState() {
 
-  let raw = localStorage.getItem(config.storageKey);
-
-  // Preserve results from the earlier wheel order.
+  const raw = localStorage.getItem(config.storageKey);
 
   if (raw === null) {
 
-    const previous = localStorage.getItem(
-      config.previousStorageKey
-    );
-
-    if (previous === null) return [];
-
-    const oldHistory = JSON.parse(previous);
-
-    if (
-      !Array.isArray(oldHistory) ||
-      oldHistory.length > config.maxSpins ||
-      !oldHistory.every(i =>
-        Number.isInteger(i) &&
-        i >= 0 &&
-        i < config.previousPrizes.length
-      )
-    ) {
-      throw new Error('Invalid previous spin history');
-    }
-
-    const migrated = oldHistory.map(i =>
-      config.prizes.indexOf(config.previousPrizes[i])
-    );
-
-    raw = JSON.stringify(migrated);
-
-    localStorage.setItem(config.storageKey, raw);
+    return {
+      history: [],
+      respinAt: null
+    };
 
   }
 
-  const history = JSON.parse(raw);
+  const state = JSON.parse(raw);
 
   if (
-    !Array.isArray(history) ||
-    history.length > config.maxSpins ||
-    !history.every(i =>
+    !state ||
+    !Array.isArray(state.history) ||
+    state.history.length > config.maxSpins ||
+    !state.history.every(i =>
       Number.isInteger(i) &&
       i >= 0 &&
       i < config.prizes.length
+    ) ||
+    (
+      state.respinAt !== null &&
+      !(
+        Number.isFinite(state.respinAt) &&
+        state.respinAt >= 0
+      )
     )
   ) {
+
     throw new Error('Invalid spin history');
+
   }
 
-  return history;
+  return state;
+
+}
+
+function saveState(state) {
+
+  localStorage.setItem(
+    config.storageKey,
+    JSON.stringify(state)
+  );
 
 }
 
@@ -1257,35 +1200,47 @@ function targetAngle(index) {
 
 function storageError() {
 
+  clearTimeout(respinTimer);
+
+  spinAction.hidden = false;
   spinButton.disabled = true;
+
   spinLabel.textContent = 'Spin unavailable';
-  status.textContent = 'Please enable browser storage to play.';
+
+  status.textContent =
+    'Please enable browser storage to play.';
 
 }
 
-/* RESTORE PREVIOUS PRIZE */
+/* DISPLAY PRIZE AND DELAY RESPIN */
 
-function renderHistory(history, restoreWheel) {
+function renderState(state, restoreWheel) {
 
-  const remaining = config.maxSpins - history.length;
+  const history = state.history;
 
-  spinButton.disabled = remaining === 0;
+  const remaining =
+    config.maxSpins - history.length;
+
+  clearTimeout(respinTimer);
+  respinTimer = null;
 
   if (history.length === 0) {
 
+    spinAction.hidden = false;
+    spinButton.disabled = false;
+
     spinLabel.textContent = 'Spin the Wheel';
+
     result.classList.remove('show');
+
     status.textContent = 'Where will it land?';
 
     return;
 
   }
 
-  spinLabel.textContent = remaining > 0
-    ? 'Respin (1 left)'
-    : 'No spins remaining';
-
   const index = history[history.length - 1];
+
   const prize = config.prizes[index];
 
   if (restoreWheel) {
@@ -1298,11 +1253,60 @@ function renderHistory(history, restoreWheel) {
 
   }
 
+  // Reveal the prize immediately.
+
   status.textContent =
     'You won ' + formatMoney(prize) + '!';
 
   resultAmount.textContent = formatMoney(prize);
+
   result.classList.add('show');
+
+  // Second spin is final.
+
+  if (remaining === 0) {
+
+    spinAction.hidden = false;
+    spinButton.disabled = true;
+
+    spinLabel.textContent = 'No spins remaining';
+
+    return;
+
+  }
+
+  // Start the 10-second countdown only after
+  // the first prize has been revealed.
+
+  if (state.respinAt === null) {
+
+    state.respinAt =
+      Date.now() + config.respinDelay;
+
+    saveState(state);
+
+  }
+
+  const wait = Math.max(
+    0,
+    state.respinAt - Date.now()
+  );
+
+  spinLabel.textContent = 'Respin (1 left)';
+
+  // Completely hide the respin button.
+
+  spinAction.hidden = wait > 0;
+
+  spinButton.disabled = wait > 0;
+
+  // Reveal the surprise respin button after 10 seconds.
+
+  if (wait > 0) {
+
+    respinTimer = setTimeout(restore, wait);
+
+  }
 
 }
 
@@ -1312,7 +1316,7 @@ function restore() {
 
   try {
 
-    renderHistory(readHistory(), true);
+    renderState(readState(), true);
 
   } catch (error) {
 
@@ -1391,11 +1395,24 @@ function spin() {
 
   try {
 
-    history = readHistory();
+    const state = readState();
 
-    if (history.length >= config.maxSpins) {
+    history = state.history;
 
-      renderHistory(history, true);
+    // Prevent more than two spins or early respins.
+
+    if (
+      history.length >= config.maxSpins ||
+      (
+        history.length === 1 &&
+        (
+          state.respinAt === null ||
+          Date.now() < state.respinAt
+        )
+      )
+    ) {
+
+      renderState(state, true);
 
       return;
 
@@ -1405,13 +1422,10 @@ function spin() {
 
     history.push(index);
 
-    // Save immediately so refreshing cannot
-    // reset the spin or change the prize.
+    // Save the outcome immediately so refreshing
+    // does not reset the spin or change the prize.
 
-    localStorage.setItem(
-      config.storageKey,
-      JSON.stringify(history)
-    );
+    saveState(state);
 
   } catch (error) {
 
@@ -1420,6 +1434,11 @@ function spin() {
     return;
 
   }
+
+  clearTimeout(respinTimer);
+  respinTimer = null;
+
+  spinAction.hidden = false;
 
   spinning = true;
 
@@ -1473,11 +1492,11 @@ function spin() {
 
     try {
 
-      const saved = readHistory();
+      const saved = readState();
 
-      renderHistory(
+      renderState(
         saved,
-        saved[saved.length - 1] !== index
+        saved.history[saved.history.length - 1] !== index
       );
 
     } catch (error) {
