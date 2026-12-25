@@ -1,0 +1,1576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas Spin the Wheel | GuessingGames.com</title>
+
+<style>
+:root {
+  --blue: #367ab6;
+  --ink: #141414;
+  --line: #e6e6e6;
+  --soft: #f3f3f3;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #fff;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+.header {
+  height: 72px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  padding: 0 27px;
+  background: white;
+}
+
+.menu {
+  background: none;
+  border: none;
+  padding: 10px;
+  font-size: 25px;
+  border-radius: 50%;
+}
+
+.menu:hover {
+  background: var(--soft);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: -1.4px;
+  white-space: nowrap;
+}
+
+.logo {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 31px;
+  background: linear-gradient(130deg,#2b6caa,#478dcc);
+  border-radius: 9px;
+  margin-right: 11px;
+  box-shadow: 0 3px 10px #286fa829;
+}
+
+.logo::before {
+  content: '';
+  border-left: 11px solid white;
+  border-top: 7px solid transparent;
+  border-bottom: 7px solid transparent;
+  margin-left: 3px;
+}
+
+.brand sup {
+  font-size: 12px;
+  position: relative;
+  top: -.5em;
+  letter-spacing: -.3px;
+  color: #646464;
+}
+
+.search {
+  display: flex;
+  flex: 1;
+  max-width: 650px;
+  margin: 0 auto;
+  border: 1px solid #d4d4d4;
+  border-radius: 30px;
+  overflow: hidden;
+  height: 44px;
+}
+
+.search input {
+  border: none;
+  background: white;
+  min-width: 0;
+  width: 100%;
+  padding: 0 20px;
+  outline: none;
+}
+
+.search button {
+  width: 62px;
+  border: 0;
+  border-left: 1px solid #d4d4d4;
+  background: #f8f8f8;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  white-space: nowrap;
+}
+
+.live-pill {
+  background: #f2f2f2;
+  padding: 12px 17px;
+  border-radius: 30px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.icon {
+  width: 21px;
+  height: 21px;
+  display: inline-block;
+  vertical-align: middle;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+  position: fixed;
+  top: 72px;
+  bottom: 0;
+  width: 238px;
+  padding: 16px 12px;
+  background: white;
+  z-index: 15;
+  overflow-y: auto;
+}
+
+.navitem {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 14px 15px;
+  border-radius: 10px;
+  font-size: 15px;
+  line-height: 20px;
+  margin-bottom: 3px;
+}
+
+.navitem:hover,
+.navitem.active {
+  background: #f0f0f0;
+}
+
+.navitem.active {
+  font-weight: 700;
+}
+
+.navitem.active .icon {
+  color: var(--blue);
+}
+
+.nav-divider {
+  height: 1px;
+  background: var(--line);
+  margin: 15px 2px;
+}
+
+.nav-caption {
+  font-weight: 700;
+  color: #6b6b6b;
+  font-size: 13px;
+  margin: 22px 15px 9px;
+}
+
+.sidefoot {
+  font-size: 12px;
+  color: #777;
+  margin: 21px 15px;
+  line-height: 1.6;
+}
+
+/* MAIN CONTENT */
+
+.main {
+  margin-left: 238px;
+  padding: 15px 30px 45px;
+  max-width: 1800px;
+}
+
+.tabs {
+  display: flex;
+  gap: 9px;
+  overflow: auto;
+  scrollbar-width: none;
+  padding: 0 0 23px;
+  white-space: nowrap;
+}
+
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.tab {
+  background: #f1f1f1;
+  display: inline-block;
+  padding: 10px 15px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.tab:hover {
+  background: #e5e5e5;
+}
+
+.tab.selected {
+  background: #121212;
+  color: white;
+}
+
+/* CHRISTMAS HERO */
+
+.game-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 23px;
+  background:
+    radial-gradient(ellipse at 24% 0%, #315d50, transparent 48%),
+    radial-gradient(ellipse at 80% 70%, #783737, transparent 56%),
+    linear-gradient(118deg,#112f28 0%,#18392e 46%,#612a30 100%);
+  color: white;
+  display: grid;
+  grid-template-columns: minmax(250px,.86fr) minmax(0,1.14fr);
+  align-items: center;
+  padding: 48px 42px;
+  gap: 22px;
+  min-height: 548px;
+  isolation: isolate;
+}
+
+.game-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  opacity: .3;
+  background-image:
+    radial-gradient(circle,#fff 1.2px,transparent 1.9px),
+    radial-gradient(circle,#fff6db 1px,transparent 1.6px);
+  background-size: 83px 89px,121px 107px;
+  background-position: 3px 5px,43px 68px;
+  pointer-events: none;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.1px;
+  color: #f6d9a2;
+  margin: 0 0 16px;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border-radius: 100%;
+  background: #f9474b;
+  box-shadow: 0 0 12px #f9474b;
+}
+
+.hero-copy h1 {
+  font-size: clamp(35px,4.6vw,66px);
+  line-height: .99;
+  margin: 0 0 19px;
+  font-weight: 900;
+  letter-spacing: -.055em;
+}
+
+.hero-copy h1 span {
+  display: block;
+  color: #ffdf9d;
+  margin-top: 6px;
+}
+
+.intro {
+  font-size: clamp(15px,1.4vw,19px);
+  line-height: 1.5;
+  color: #e4e9e5;
+  margin: 0;
+  max-width: 400px;
+}
+
+.range {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 26px 0 8px;
+  color: #e1e7e4;
+  font-weight: bold;
+}
+
+.range strong {
+  color: #fff;
+  font-size: 23px;
+}
+
+.action {
+  margin-top: 21px;
+  display: flex;
+  align-items: center;
+}
+
+.spin-button {
+  border: 0;
+  border-radius: 100px;
+  background: #fff;
+  color: #161616;
+  padding: 16px 24px;
+  font-weight: 800;
+  font-size: 16px;
+  min-width: 163px;
+  box-shadow: 0 8px 25px #0003;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  transition: transform .15s, background .15s;
+}
+
+.spin-button:not(:disabled):hover {
+  transform: translateY(-2px);
+  background: #ffedc8;
+}
+
+.spin-button:disabled {
+  cursor: not-allowed;
+  opacity: .65;
+  box-shadow: none;
+}
+
+.mini-note {
+  font-size: 12px;
+  color: #e4e9e4;
+  max-width: 330px;
+  margin: 13px 0 0;
+  line-height: 1.45;
+}
+
+/* WHEEL DESIGN */
+
+.wheel-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  position: relative;
+}
+
+.wheel-wrap {
+  position: relative;
+  width: min(100%,440px);
+  aspect-ratio: 1;
+  margin: 8px auto 0;
+  filter: drop-shadow(0 16px 26px #0005);
+}
+
+.wheel-frame {
+  border-radius: 50%;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    125deg,#fff1b6,#c79037 35%,#ffedb0 60%,#ad7224
+  );
+  padding: 11px;
+  border: 1px solid #f7dca1;
+  box-shadow: inset 0 0 0 2px #75511f,
+              0 0 0 6px #f5d59812;
+}
+
+.wheel-disc {
+  border-radius: 50%;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  transform: rotate(0deg);
+  will-change: transform;
+  background: #234a38;
+  border: 2px solid #71451d;
+}
+
+.wheel-disc svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.center-cap {
+  position: absolute;
+  width: 19%;
+  aspect-ratio: 1;
+  left: 40.5%;
+  top: 40.5%;
+  border-radius: 50%;
+  background: linear-gradient(145deg,#fff4d2,#dcb063);
+  border: 3px solid #a66c25;
+  box-shadow: 0 3px 12px #0005;
+  display: grid;
+  place-items: center;
+  font-size: clamp(24px,4vw,39px);
+  z-index: 3;
+}
+
+.pointer {
+  position: absolute;
+  left: 50%;
+  top: -12px;
+  transform: translateX(-50%);
+  width: 44px;
+  height: 57px;
+  z-index: 4;
+  filter: drop-shadow(0 4px 3px #0005);
+}
+
+.pointer svg {
+  width: 100%;
+  height: 100%;
+}
+
+.live-result {
+  margin-top: 17px;
+  text-align: center;
+  color: #f8e8c5;
+  font-size: 14px;
+  font-weight: 700;
+  min-height: 21px;
+}
+
+/* RESULT */
+
+.result-card {
+  margin-top: 18px;
+  padding: 17px 20px;
+  background: rgba(255,255,255,.12);
+  border: 1px solid #ffffff35;
+  border-radius: 16px;
+  max-width: 390px;
+  display: none;
+  animation: pop .25s ease-out;
+}
+
+.result-card.show {
+  display: block;
+}
+
+.result-label {
+  color: #f7e3b7;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+}
+
+.result-amount {
+  font-size: 48px;
+  font-weight: 900;
+  margin: 4px 0;
+  letter-spacing: -1px;
+  color: #ffdf9d;
+}
+
+.result-detail {
+  color: #fff;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* CONFETTI */
+
+.confetti {
+  position: fixed;
+  top: -20px;
+  z-index: 100;
+  pointer-events: none;
+  border-radius: 2px;
+  animation: fall var(--d) linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translate(var(--x),105vh) rotate(var(--r));
+    opacity: 0;
+  }
+}
+
+.mobile-overlay {
+  display: none;
+}
+
+body.sidebar-collapsed .sidebar {
+  display: none;
+}
+
+body.sidebar-collapsed .main {
+  margin-left: 0;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media(max-width: 1200px) {
+  .sidebar {
+    width: 205px;
+  }
+
+  .main {
+    margin-left: 205px;
+    padding-inline: 25px;
+  }
+
+  .game-hero {
+    padding: 35px 30px;
+    min-height: 490px;
+  }
+
+  .header {
+    gap: 15px;
+    padding-inline: 20px;
+  }
+}
+
+@media(max-width: 1000px) {
+  .header-actions .live-pill {
+    display: none;
+  }
+
+  .sidebar {
+    width: 190px;
+  }
+
+  .main {
+    margin-left: 190px;
+    padding-inline: 19px;
+  }
+
+  .game-hero {
+    padding: 28px 24px;
+    min-height: 430px;
+  }
+
+  .wheel-frame {
+    padding: 8px;
+  }
+
+  .pointer {
+    width: 35px;
+    height: 46px;
+    top: -10px;
+  }
+}
+
+@media(max-width: 760px) {
+  .header {
+    height: 60px;
+    padding: 0 12px;
+    gap: 11px;
+  }
+
+  .brand {
+    font-size: 20px;
+  }
+
+  .logo {
+    width: 36px;
+    height: 26px;
+  }
+
+  .search,
+  .header-actions {
+    display: none;
+  }
+
+  .sidebar {
+    top: 60px;
+    width: 240px;
+    transform: translateX(-105%);
+    transition: transform .2s;
+  }
+
+  .mobile-menu-open .sidebar {
+    transform: translateX(0);
+  }
+
+  .mobile-menu-open .mobile-overlay {
+    display: block;
+    position: fixed;
+    inset: 60px 0 0;
+    background: #0005;
+    border: 0;
+    z-index: 14;
+  }
+
+  .main {
+    margin-left: 0;
+    padding: 10px 13px 25px;
+  }
+
+  .tabs {
+    padding-bottom: 15px;
+    gap: 7px;
+  }
+
+  .tab {
+    font-size: 13px;
+    padding: 9px 13px;
+  }
+
+  .game-hero {
+    display: flex;
+    flex-direction: column;
+    padding: 27px 17px 21px;
+    gap: 13px;
+    border-radius: 18px;
+    min-height: auto;
+    text-align: center;
+  }
+
+  .hero-copy {
+    display: contents;
+  }
+
+  .eyebrow {
+    justify-content: center;
+    margin: 0;
+    order: 0;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(34px,9vw,55px);
+    margin: 0;
+    order: 1;
+  }
+
+  .intro {
+    font-size: 14px;
+    order: 2;
+  }
+
+  .range {
+    order: 3;
+    margin: 0;
+    justify-content: center;
+  }
+
+  .wheel-section {
+    width: 100%;
+    order: 4;
+  }
+
+  .wheel-wrap {
+    width: min(100%,390px);
+  }
+
+  .action {
+    order: 5;
+    justify-content: center;
+    margin: 0;
+    width: 100%;
+  }
+
+  .spin-button {
+    width: min(100%,320px);
+  }
+
+  .mini-note {
+    order: 6;
+    margin: 0;
+  }
+
+  .result-card {
+    order: 7;
+    margin: 0;
+    width: 100%;
+  }
+
+  .center-cap {
+    font-size: 29px;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     style="position:absolute;width:0;height:0;overflow:hidden"
+     aria-hidden="true">
+
+  <symbol id="i-home" viewBox="0 0 24 24">
+    <path d="m3 10 9-7 9 7v10H15v-6H9v6H3z"/>
+  </symbol>
+
+  <symbol id="i-game" viewBox="0 0 24 24">
+    <rect x="2" y="6" width="20" height="12" rx="6"/>
+    <path d="M7 12h5m-2.5-2.5v5M17 10h.01M19 13h.01"/>
+  </symbol>
+
+  <symbol id="i-trophy" viewBox="0 0 24 24">
+    <path d="M7 3h10v7a5 5 0 0 1-10 0V3Zm5 12v5m-4 1h8M7 5H3v3a4 4 0 0 0 4 4m10-7h4v3a4 4 0 0 1-4 4"/>
+  </symbol>
+
+  <symbol id="i-zap" viewBox="0 0 24 24">
+    <path d="m13 2-9 12h7l-1 8 10-12h-7l1-8z"/>
+  </symbol>
+
+  <symbol id="i-video" viewBox="0 0 24 24">
+    <rect x="3" y="5" width="18" height="14" rx="4"/>
+    <path d="m10 9 5 3-5 3z"/>
+  </symbol>
+
+  <symbol id="i-user" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="9"/>
+    <circle cx="12" cy="9" r="3"/>
+    <path d="M6 19a6 6 0 0 1 12 0"/>
+  </symbol>
+
+  <symbol id="i-mail" viewBox="0 0 24 24">
+    <rect x="3" y="5" width="18" height="14" rx="2"/>
+    <path d="m4 7 8 6 8-6"/>
+  </symbol>
+
+  <symbol id="i-search" viewBox="0 0 24 24">
+    <circle cx="10.5" cy="10.5" r="7"/>
+    <path d="m16 16 5 5"/>
+  </symbol>
+
+  <symbol id="i-menu" viewBox="0 0 24 24">
+    <path d="M3 6h18M3 12h18M3 18h18"/>
+  </symbol>
+
+  <symbol id="i-gift" viewBox="0 0 24 24">
+    <rect x="3" y="8" width="18" height="4" rx="1"/>
+    <path d="M5 12v9h14v-9M12 8v13M12 8H8a3 3 0 1 1 3-3c1 1 1 3 1 3Zm0 0h4a3 3 0 1 0-3-3c-1 1-1 3-1 3Z"/>
+  </symbol>
+
+</svg>
+
+<header class="header">
+
+  <button class="menu" id="menu" aria-label="Toggle navigation">
+    <svg class="icon"><use href="#i-menu"/></svg>
+  </button>
+
+  <a class="brand" href="index.html">
+    <span class="logo"></span>
+    GuessingGames<sup>.com</sup>
+  </a>
+
+  <form class="search" action="index.html" method="get">
+    <input name="q" type="search"
+      placeholder="Search games, videos, live shows...">
+
+    <button type="submit" aria-label="Search">
+      <svg class="icon"><use href="#i-search"/></svg>
+    </button>
+  </form>
+
+  <div class="header-actions">
+
+    <a href="guessing-games-live.html" class="live-pill">
+      <svg class="icon"><use href="#i-zap"/></svg>
+      Live Shows
+    </a>
+
+    <a href="contact.html" aria-label="Contact">
+      <svg class="icon"><use href="#i-mail"/></svg>
+    </a>
+
+  </div>
+
+</header>
+
+<button class="mobile-overlay" id="overlay"
+        aria-label="Close navigation"></button>
+
+<aside class="sidebar">
+
+  <a class="navitem" href="index.html">
+    <svg class="icon"><use href="#i-home"/></svg>
+    Home
+  </a>
+
+  <a class="navitem" href="games.html">
+    <svg class="icon"><use href="#i-game"/></svg>
+    Play
+  </a>
+
+  <a class="navitem active" href="christmas-wheel.html">
+    <svg class="icon"><use href="#i-gift"/></svg>
+    Christmas Giveaway
+  </a>
+
+  <a class="navitem" href="halloffame.html">
+    <svg class="icon"><use href="#i-trophy"/></svg>
+    Hall of Names
+  </a>
+
+  <a class="navitem" href="guessing-games-live.html">
+    <svg class="icon"><use href="#i-zap"/></svg>
+    Live Shows
+  </a>
+
+  <div class="nav-divider"></div>
+  <div class="nav-caption">Explore</div>
+
+  <a class="navitem" href="videos.html">
+    <svg class="icon"><use href="#i-video"/></svg>
+    Videos
+  </a>
+
+  <a class="navitem" href="partnerships.html">
+    <svg class="icon"><use href="#i-user"/></svg>
+    Partnerships
+  </a>
+
+  <a class="navitem" href="about.html">
+    <svg class="icon"><use href="#i-user"/></svg>
+    About Colby
+  </a>
+
+  <a class="navitem" href="contact.html">
+    <svg class="icon"><use href="#i-mail"/></svg>
+    Contact
+  </a>
+
+  <div class="nav-divider"></div>
+
+  <div class="sidefoot">
+    GuessingGames.com<br>
+    Play, watch, compete, connect.
+  </div>
+
+</aside>
+
+<main class="main">
+
+  <nav class="tabs">
+    <a class="tab" href="index.html">All</a>
+    <a class="tab" href="games.html">Games</a>
+    <a class="tab" href="halloffame.html">Names</a>
+    <a class="tab" href="geography.html">Geography</a>
+    <a class="tab" href="guessing-games-live.html">Live Shows</a>
+    <a class="tab" href="videos.html">Videos</a>
+    <a class="tab selected" href="christmas-wheel.html">
+      🎄 Christmas
+    </a>
+  </nav>
+
+  <section class="game-hero">
+
+    <div class="hero-copy">
+
+      <p class="eyebrow">CHRISTMAS GIVEAWAY</p>
+
+      <h1>
+        Spin the Wheel.
+        <span>Win up to $1,000!</span>
+      </h1>
+
+      <p class="intro">
+        Give the Christmas wheel a spin and see how much you win.
+      </p>
+
+      <div class="range">
+        <strong>$1</strong>
+        <span>—</span>
+        <strong>$1,000</strong>
+      </div>
+
+      <div class="action">
+
+        <button class="spin-button" id="spin">
+          <svg class="icon"><use href="#i-gift"/></svg>
+          <span id="spin-label">Spin the Wheel</span>
+        </button>
+
+      </div>
+
+      <p class="mini-note">
+        One spin and one optional respin.
+        Your second result is final.
+      </p>
+
+      <div class="result-card" id="result" aria-live="polite">
+
+        <div class="result-label">You won</div>
+        <div class="result-amount" id="result-amount"></div>
+        <div class="result-detail">Merry Christmas!</div>
+
+      </div>
+
+    </div>
+
+    <div class="wheel-section">
+
+      <div class="wheel-wrap">
+
+        <div class="wheel-frame">
+
+          <div class="wheel-disc" id="wheel">
+
+            <svg viewBox="0 0 400 400"
+                 id="wheel-svg"
+                 xmlns="http://www.w3.org/2000/svg">
+            </svg>
+
+          </div>
+
+        </div>
+
+        <div class="center-cap">🎁</div>
+
+        <div class="pointer">
+
+          <svg viewBox="0 0 44 57">
+
+            <path d="M3 3Q22 -1 41 3L37 20 24 51Q22 55 20 51L7 20Z"
+                  fill="#fff0bd"
+                  stroke="#a87324"
+                  stroke-width="2.5"/>
+
+            <path d="M10 8h24L22 42Z"
+                  fill="#d8a34f"/>
+
+          </svg>
+
+        </div>
+
+      </div>
+
+      <div class="live-result" id="status"
+           role="status">
+        Where will it land?
+      </div>
+
+    </div>
+
+  </section>
+
+</main>
+
+<script>
+'use strict';
+
+/* WHEEL CONFIGURATION */
+
+const config = {
+
+  // Alternating LOW and HIGH prizes.
+
+  prizes: [
+    1,
+    1000,
+    10,
+    500,
+    25,
+    750,
+    5,
+    200,
+    50,
+    100
+  ],
+
+  colors: [
+    '#a72d38',
+    '#d7a650',
+    '#bc3943',
+    '#1e6649',
+    '#b92d40',
+    '#16523e',
+    '#ac303a',
+    '#1c664a',
+    '#a62e39',
+    '#14583f'
+  ],
+
+  duration: 20000,
+  maxSpins: 2,
+
+  storageKey: 'guessinggames.christmas-wheel.2026.spins.v2',
+
+  previousStorageKey:
+    'guessinggames.christmas-wheel.2026.spins.v1',
+
+  previousPrizes:
+    [1, 5, 10, 25, 50, 100, 200, 500, 750, 1000]
+
+};
+
+const wheel = document.getElementById('wheel');
+const svg = document.getElementById('wheel-svg');
+const spinButton = document.getElementById('spin');
+const spinLabel = document.getElementById('spin-label');
+const status = document.getElementById('status');
+const result = document.getElementById('result');
+const resultAmount = document.getElementById('result-amount');
+
+const ns = 'http://www.w3.org/2000/svg';
+const step = 360 / config.prizes.length;
+
+const reducedMotion = window.matchMedia(
+  '(prefers-reduced-motion: reduce)'
+);
+
+let rotation = 0;
+let spinning = false;
+
+function formatMoney(n) {
+  return '$' + n.toLocaleString('en-US');
+}
+
+function createSVG(tag, attributes, content) {
+
+  const node = document.createElementNS(ns, tag);
+
+  Object.entries(attributes).forEach(([key, value]) => {
+    node.setAttribute(key, value);
+  });
+
+  if (content !== undefined) {
+    node.textContent = content;
+  }
+
+  return node;
+
+}
+
+function polar(angle, radius) {
+
+  const radians = (angle - 90) * Math.PI / 180;
+
+  return [
+    200 + radius * Math.cos(radians),
+    200 + radius * Math.sin(radians)
+  ];
+
+}
+
+/* GENERATE WHEEL SEGMENTS */
+
+config.prizes.forEach((prize, index) => {
+
+  const start = index * step;
+  const end = start + step;
+  const center = start + step / 2;
+
+  const p1 = polar(start, 200);
+  const p2 = polar(end, 200);
+
+  svg.append(createSVG('path', {
+
+    d: `M200 200 L${p1.join(' ')}
+        A200 200 0 0 1 ${p2.join(' ')} Z`,
+
+    fill: config.colors[index],
+    stroke: '#f8dfaf',
+    'stroke-width': 1.2
+
+  }));
+
+  const [x, y] = polar(center, 133);
+
+  svg.append(createSVG('text', {
+
+    x,
+    y,
+
+    fill: prize === 1000
+      ? '#542e13'
+      : '#fff9e9',
+
+    'text-anchor': 'middle',
+    'dominant-baseline': 'central',
+
+    'font-size': prize === 1000 ? 25 : 28,
+    'font-weight': 900,
+    'font-family': 'Arial, Helvetica, sans-serif',
+
+    transform: `rotate(${center - 90} ${x} ${y})`
+
+  }, formatMoney(prize)));
+
+  const [starX, starY] = polar(center, 181);
+
+  svg.append(createSVG('circle', {
+
+    cx: starX,
+    cy: starY,
+    r: 3.5,
+
+    fill: prize === 1000
+      ? '#fff5d0'
+      : '#f7d5a0'
+
+  }));
+
+});
+
+svg.append(createSVG('circle', {
+
+  cx: 200,
+  cy: 200,
+  r: 193,
+  fill: 'none',
+  stroke: '#f9e2ad',
+  'stroke-width': 1,
+  opacity: .65
+
+}));
+
+/* EQUAL-ODDS RANDOM PRIZE */
+
+function randomPrize(max) {
+
+  const buffer = new Uint32Array(1);
+  const limit = Math.floor(0x100000000 / max) * max;
+
+  do {
+
+    crypto.getRandomValues(buffer);
+
+  } while (buffer[0] >= limit);
+
+  return buffer[0] % max;
+
+}
+
+/* BROWSER SPIN LIMIT */
+
+function readHistory() {
+
+  let raw = localStorage.getItem(config.storageKey);
+
+  // Preserve results from the earlier wheel order.
+
+  if (raw === null) {
+
+    const previous = localStorage.getItem(
+      config.previousStorageKey
+    );
+
+    if (previous === null) return [];
+
+    const oldHistory = JSON.parse(previous);
+
+    if (
+      !Array.isArray(oldHistory) ||
+      oldHistory.length > config.maxSpins ||
+      !oldHistory.every(i =>
+        Number.isInteger(i) &&
+        i >= 0 &&
+        i < config.previousPrizes.length
+      )
+    ) {
+      throw new Error('Invalid previous spin history');
+    }
+
+    const migrated = oldHistory.map(i =>
+      config.prizes.indexOf(config.previousPrizes[i])
+    );
+
+    raw = JSON.stringify(migrated);
+
+    localStorage.setItem(config.storageKey, raw);
+
+  }
+
+  const history = JSON.parse(raw);
+
+  if (
+    !Array.isArray(history) ||
+    history.length > config.maxSpins ||
+    !history.every(i =>
+      Number.isInteger(i) &&
+      i >= 0 &&
+      i < config.prizes.length
+    )
+  ) {
+    throw new Error('Invalid spin history');
+  }
+
+  return history;
+
+}
+
+function targetAngle(index) {
+
+  return (360 - (index + .5) * step) % 360;
+
+}
+
+function storageError() {
+
+  spinButton.disabled = true;
+  spinLabel.textContent = 'Spin unavailable';
+  status.textContent = 'Please enable browser storage to play.';
+
+}
+
+/* RESTORE PREVIOUS PRIZE */
+
+function renderHistory(history, restoreWheel) {
+
+  const remaining = config.maxSpins - history.length;
+
+  spinButton.disabled = remaining === 0;
+
+  if (history.length === 0) {
+
+    spinLabel.textContent = 'Spin the Wheel';
+    result.classList.remove('show');
+    status.textContent = 'Where will it land?';
+
+    return;
+
+  }
+
+  spinLabel.textContent = remaining > 0
+    ? 'Respin (1 left)'
+    : 'No spins remaining';
+
+  const index = history[history.length - 1];
+  const prize = config.prizes[index];
+
+  if (restoreWheel) {
+
+    rotation = targetAngle(index);
+
+    wheel.style.transition = 'none';
+
+    wheel.style.transform = `rotate(${rotation}deg)`;
+
+  }
+
+  status.textContent =
+    'You won ' + formatMoney(prize) + '!';
+
+  resultAmount.textContent = formatMoney(prize);
+  result.classList.add('show');
+
+}
+
+function restore() {
+
+  if (spinning) return;
+
+  try {
+
+    renderHistory(readHistory(), true);
+
+  } catch (error) {
+
+    storageError();
+
+  }
+
+}
+
+/* CONFETTI CELEBRATION */
+
+function confetti() {
+
+  if (reducedMotion.matches) return;
+
+  const colors = [
+    '#b42638',
+    '#266e4e',
+    '#e9b65a',
+    '#fff0c0',
+    '#397caf'
+  ];
+
+  for (let i = 0; i < 75; i++) {
+
+    const piece = document.createElement('span');
+
+    piece.className = 'confetti';
+
+    piece.style.left =
+      Math.random() * 100 + 'vw';
+
+    piece.style.background =
+      colors[i % colors.length];
+
+    piece.style.width =
+      6 + Math.random() * 6 + 'px';
+
+    piece.style.height =
+      7 + Math.random() * 9 + 'px';
+
+    piece.style.setProperty(
+      '--d',
+      1.5 + Math.random() * 1.7 + 's'
+    );
+
+    piece.style.setProperty(
+      '--x',
+      -100 + Math.random() * 200 + 'px'
+    );
+
+    piece.style.setProperty(
+      '--r',
+      180 + Math.random() * 860 + 'deg'
+    );
+
+    piece.style.animationDelay =
+      Math.random() * .25 + 's';
+
+    document.body.append(piece);
+
+    setTimeout(() => piece.remove(), 4000);
+
+  }
+
+}
+
+/* SPIN THE WHEEL */
+
+function spin() {
+
+  if (spinning) return;
+
+  let history;
+  let index;
+
+  try {
+
+    history = readHistory();
+
+    if (history.length >= config.maxSpins) {
+
+      renderHistory(history, true);
+
+      return;
+
+    }
+
+    index = randomPrize(config.prizes.length);
+
+    history.push(index);
+
+    // Save immediately so refreshing cannot
+    // reset the spin or change the prize.
+
+    localStorage.setItem(
+      config.storageKey,
+      JSON.stringify(history)
+    );
+
+  } catch (error) {
+
+    storageError();
+
+    return;
+
+  }
+
+  spinning = true;
+
+  spinButton.disabled = true;
+
+  spinLabel.textContent = 'Spinning…';
+
+  status.textContent = history.length === 1
+    ? 'Good luck!'
+    : 'Your final spin…';
+
+  result.classList.remove('show');
+
+  const desired = targetAngle(index);
+
+  const current =
+    ((rotation % 360) + 360) % 360;
+
+  const advance =
+    (desired - current + 360) % 360;
+
+  // 18 complete rotations over 20 seconds.
+
+  rotation += 360 * 18 + advance;
+
+  const duration = reducedMotion.matches
+    ? 0
+    : config.duration;
+
+  wheel.style.transition = duration
+    ? `transform ${duration}ms cubic-bezier(.12,.66,.12,1)`
+    : 'none';
+
+  wheel.style.transform =
+    `rotate(${rotation}deg)`;
+
+  let resolved = false;
+
+  function finish() {
+
+    if (resolved) return;
+
+    resolved = true;
+
+    spinning = false;
+
+    wheel.removeEventListener(
+      'transitionend',
+      onEnd
+    );
+
+    try {
+
+      const saved = readHistory();
+
+      renderHistory(
+        saved,
+        saved[saved.length - 1] !== index
+      );
+
+    } catch (error) {
+
+      storageError();
+
+    }
+
+    confetti();
+
+  }
+
+  function onEnd(event) {
+
+    if (
+      event.target === wheel &&
+      event.propertyName === 'transform'
+    ) {
+
+      finish();
+
+    }
+
+  }
+
+  if (duration) {
+
+    wheel.addEventListener(
+      'transitionend',
+      onEnd
+    );
+
+    setTimeout(finish, duration + 150);
+
+  } else {
+
+    finish();
+
+  }
+
+}
+
+/* INITIALIZE */
+
+restore();
+
+spinButton.addEventListener('click', spin);
+
+window.addEventListener('storage', event => {
+
+  if (
+    event.key === config.storageKey ||
+    event.key === null
+  ) {
+
+    restore();
+
+  }
+
+});
+
+/* MOBILE NAVIGATION */
+
+const menu = document.getElementById('menu');
+const overlay = document.getElementById('overlay');
+
+menu.addEventListener('click', () => {
+
+  if (window.innerWidth <= 760) {
+
+    document.body.classList.toggle(
+      'mobile-menu-open'
+    );
+
+  } else {
+
+    document.body.classList.toggle(
+      'sidebar-collapsed'
+    );
+
+  }
+
+});
+
+overlay.addEventListener('click', () => {
+
+  document.body.classList.remove(
+    'mobile-menu-open'
+  );
+
+});
+
+</script>
+
+</body>
+</html>

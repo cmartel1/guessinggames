@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Split or Spin | GuessingGames.com</title>
+
+<style>
+:root {
+  --bg: #111111;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  background: var(--bg);
+  color: white;
+  font-family: Arial, Helvetica, sans-serif;
+  transition: background .65s ease;
+  isolation: isolate;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 24% 52%, #2bd87818, transparent 48%),
+    radial-gradient(ellipse at 76% 52%, #ff353b19, transparent 48%);
+  transition: opacity .6s ease;
+}
+
+body.split {
+  --bg: #087a3c;
+}
+
+body.spin {
+  --bg: #b51624;
+}
+
+body.split::before,
+body.spin::before {
+  opacity: .24;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  height: 74px;
+  padding: 0 32px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  color: white;
+  font-weight: 900;
+  font-size: 23px;
+  letter-spacing: -1.4px;
+}
+
+.logo {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 31px;
+  background: linear-gradient(135deg,#2b6caa,#478dcc);
+  border-radius: 9px;
+  margin-right: 11px;
+}
+
+.logo::before {
+  content: "";
+  border-left: 11px solid white;
+  border-top: 7px solid transparent;
+  border-bottom: 7px solid transparent;
+  margin-left: 3px;
+}
+
+.brand sup {
+  font-size: 12px;
+  position: relative;
+  top: -.5em;
+  color: #ffffffa1;
+  letter-spacing: -.3px;
+}
+
+main {
+  min-height: calc(100svh - 74px);
+  padding: 30px 20px 75px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+h1 {
+  margin: 0 0 42px;
+  font-size: clamp(46px, 8.5vw, 112px);
+  line-height: .94;
+  font-weight: 900;
+  letter-spacing: -.075em;
+  text-transform: uppercase;
+}
+
+h1 .or {
+  font-size: .47em;
+  font-weight: 700;
+  letter-spacing: -.04em;
+  color: #ffffffaa;
+  padding: 0 .15em;
+  vertical-align: 12%;
+}
+
+.choices {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(20px, 6vw, 96px);
+  width: min(100%, 800px);
+}
+
+.choice {
+  appearance: none;
+  width: clamp(140px, 27vw, 286px);
+  aspect-ratio: 1;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  border: 3px solid #ffffff60;
+  color: white;
+  font-family: inherit;
+  font-size: clamp(30px, 5vw, 62px);
+  font-weight: 900;
+  letter-spacing: -.045em;
+  cursor: pointer;
+  position: relative;
+  isolation: isolate;
+  transition: transform .22s ease,
+              opacity .3s ease,
+              filter .3s ease;
+}
+
+.choice::before {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  border-radius: 50%;
+  border: 1px solid #ffffff28;
+  z-index: -1;
+}
+
+.choice-split {
+  background: radial-gradient(
+    circle at 35% 22%,
+    #45d587,
+    #159752 48%,
+    #096330 100%
+  );
+  box-shadow: 0 9px 0 #064c26,
+              0 18px 42px #0007,
+              0 0 74px #24ce7126;
+}
+
+.choice-spin {
+  background: radial-gradient(
+    circle at 35% 22%,
+    #ff7277,
+    #d82e35 49%,
+    #8e111b 100%
+  );
+  box-shadow: 0 9px 0 #680b12,
+              0 18px 42px #0007,
+              0 0 74px #f83f4726;
+}
+
+.choice:not(:disabled):hover {
+  transform: translateY(-5px) scale(1.025);
+  filter: brightness(1.12);
+}
+
+.choice:not(:disabled):active {
+  transform: translateY(5px);
+}
+
+.choice:focus-visible,
+.spin-now:focus-visible {
+  outline: 4px solid white;
+  outline-offset: 7px;
+}
+
+.choice:disabled {
+  cursor: default;
+}
+
+body.split .choice-spin,
+body.spin .choice-split {
+  opacity: .25;
+  filter: grayscale(.9);
+  transform: scale(.91);
+}
+
+.choice.selected {
+  transform: scale(1.045);
+  border-color: white;
+}
+
+.choice.selected::after {
+  content: "✓";
+  display: grid;
+  place-items: center;
+  position: absolute;
+  right: 2%;
+  top: 2%;
+  width: 48px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: white;
+  color: #111;
+  font-size: 26px;
+  font-weight: 900;
+  box-shadow: 0 4px 15px #0003;
+}
+
+.response {
+  min-height: 136px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-top: 35px;
+}
+
+.status {
+  margin: 0;
+  font-weight: 900;
+  font-size: clamp(18px, 3.1vw, 29px);
+  letter-spacing: .06em;
+}
+
+.spin-now {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  width: min(340px, 85vw);
+  padding: 19px 25px;
+  border: 1px solid #fff6;
+  border-radius: 15px;
+  color: #a5111c;
+  background: white;
+  text-decoration: none;
+  font-weight: 900;
+  font-size: 20px;
+  letter-spacing: .02em;
+  box-shadow: 0 8px 30px #0004;
+  transition: transform .2s, background .2s;
+  animation: reveal .35s ease-out both;
+}
+
+.spin-now:hover {
+  transform: translateY(-3px);
+  background: #fff0f0;
+}
+
+.spin-now[hidden] {
+  display: none;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media(max-width: 600px) {
+  .header {
+    height: 60px;
+    padding: 0 16px;
+  }
+
+  .brand {
+    font-size: 20px;
+  }
+
+  .logo {
+    width: 36px;
+    height: 26px;
+  }
+
+  main {
+    min-height: calc(100svh - 60px);
+    padding: 20px 15px 40px;
+  }
+
+  h1 {
+    margin-bottom: 34px;
+  }
+
+  .choices {
+    gap: 16px;
+  }
+
+  .choice {
+    width: min(41vw, 200px);
+    font-size: clamp(27px,7vw,44px);
+  }
+
+  .choice.selected::after {
+    width: 33px;
+    font-size: 19px;
+  }
+
+  .response {
+    margin-top: 28px;
+    min-height: 124px;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+  <a class="brand" href="index.html">
+    <span class="logo"></span>
+    GuessingGames<sup>.com</sup>
+  </a>
+</header>
+
+<main>
+
+  <h1>Split <span class="or">or</span> Spin</h1>
+
+  <div class="choices">
+
+    <button
+      class="choice choice-split"
+      id="split"
+      type="button"
+      aria-pressed="false">
+      SPLIT
+    </button>
+
+    <button
+      class="choice choice-spin"
+      id="spin"
+      type="button"
+      aria-pressed="false">
+      SPIN
+    </button>
+
+  </div>
+
+  <div class="response">
+
+    <p class="status" id="status" role="status"
+       aria-live="polite"></p>
+
+    <a class="spin-now" id="spin-now"
+       href="spintowin.html" hidden>
+      SPIN NOW →
+    </a>
+
+  </div>
+
+</main>
+
+<script>
+const split = document.getElementById('split');
+const spin = document.getElementById('spin');
+const spinNow = document.getElementById('spin-now');
+const status = document.getElementById('status');
+
+let choice = null;
+
+function choose(value) {
+
+  if (choice !== null) return;
+
+  choice = value;
+
+  document.body.classList.add(value);
+
+  const selected = value === 'split' ? split : spin;
+
+  selected.classList.add('selected');
+  selected.setAttribute('aria-pressed', 'true');
+
+  // Lock both choices until the page is refreshed.
+
+  split.disabled = true;
+  spin.disabled = true;
+
+  if (value === 'split') {
+
+    status.textContent = 'SPLIT LOCKED IN';
+
+  } else {
+
+    status.textContent = 'SPIN LOCKED IN';
+    spinNow.hidden = false;
+    spinNow.focus({preventScroll: true});
+
+  }
+}
+
+split.addEventListener('click', () => choose('split'));
+spin.addEventListener('click', () => choose('spin'));
+
+</script>
+
+</body>
+</html>

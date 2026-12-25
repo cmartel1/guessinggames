@@ -1,0 +1,1380 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>25 Days of Giving | GuessingGames.com</title>
+
+<meta name="description" content="Share your Christmas wish and enter Colby Martel's 25 Days of Giving holiday giveaway.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+
+:root {
+  --green:#174c35;
+  --green-dark:#103b29;
+  --red:#b82636;
+  --gold:#f5d58b;
+  --text:#171717;
+  --muted:#666;
+  --line:#e2e5e2;
+  --blue:#3b7bbf;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html {
+  scroll-behavior:smooth;
+}
+
+body {
+  font-family:"Roboto",Arial,sans-serif;
+  background:#f5f7f5;
+  color:var(--text);
+}
+
+a {
+  color:inherit;
+  text-decoration:none;
+}
+
+input,textarea,button {
+  font:inherit;
+}
+
+[hidden] {
+  display:none !important;
+}
+
+/* HEADER */
+
+header {
+  background:#fff;
+  border-bottom:1px solid var(--line);
+  padding:16px 24px;
+}
+
+.header-inner {
+  max-width:1100px;
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:20px;
+  font-weight:900;
+  letter-spacing:-.7px;
+}
+
+.brand-mark {
+  background:var(--blue);
+  color:#fff;
+  width:31px;
+  height:22px;
+  display:grid;
+  place-items:center;
+  border-radius:7px;
+  font-size:11px;
+}
+
+.home-link {
+  font-size:14px;
+  color:var(--muted);
+  font-weight:700;
+}
+
+/* MAIN */
+
+main {
+  max-width:680px;
+  margin:auto;
+  padding:26px 16px 50px;
+}
+
+.giveaway-card {
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 8px 40px rgba(0,0,0,.05);
+}
+
+/* HERO */
+
+.hero {
+  position:relative;
+  overflow:hidden;
+  padding:34px 24px;
+  text-align:center;
+  color:#fff;
+  background:linear-gradient(135deg,#103b29,#226747);
+}
+
+.hero::before,
+.hero::after {
+  content:"❄";
+  position:absolute;
+  color:rgba(255,255,255,.06);
+  font-size:220px;
+  pointer-events:none;
+}
+
+.hero::before {
+  left:-65px;
+  top:-75px;
+}
+
+.hero::after {
+  right:-65px;
+  bottom:-90px;
+}
+
+.hero-inner {
+  position:relative;
+  z-index:2;
+}
+
+.hero-gift {
+  font-size:65px;
+  margin-bottom:10px;
+}
+
+.kicker {
+  color:var(--gold);
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:2px;
+  margin-bottom:10px;
+}
+
+h1 {
+  font-size:clamp(38px,7vw,54px);
+  line-height:1;
+  font-weight:900;
+  letter-spacing:-2px;
+  margin-bottom:16px;
+}
+
+.hero p {
+  max-width:480px;
+  margin:auto;
+  font-size:16px;
+  line-height:1.6;
+  color:rgba(255,255,255,.93);
+}
+
+.day-counter {
+  display:inline-block;
+  margin-top:18px;
+  padding:8px 15px;
+  border-radius:20px;
+  background:rgba(255,255,255,.13);
+  color:var(--gold);
+  font-size:13px;
+  font-weight:700;
+}
+
+/* FORM */
+
+.form-content {
+  padding:28px;
+}
+
+.form-heading {
+  font-size:25px;
+  font-weight:900;
+  letter-spacing:-.6px;
+  margin-bottom:7px;
+}
+
+.form-intro {
+  font-size:14px;
+  color:var(--muted);
+  line-height:1.6;
+  margin-bottom:24px;
+}
+
+.field {
+  margin-bottom:18px;
+}
+
+.field label {
+  display:block;
+  margin-bottom:8px;
+  font-size:14px;
+  font-weight:700;
+}
+
+.required {
+  color:var(--red);
+}
+
+.optional {
+  font-size:12px;
+  font-weight:400;
+  color:var(--muted);
+}
+
+.field input,
+.field textarea {
+  width:100%;
+  border:1px solid #ccc;
+  border-radius:10px;
+  padding:13px 14px;
+  color:var(--text);
+  background:#fff;
+  font-size:16px;
+  outline:none;
+}
+
+.field input:focus,
+.field textarea:focus {
+  border-color:var(--green);
+  box-shadow:0 0 0 3px rgba(23,76,53,.09);
+}
+
+.field textarea {
+  min-height:135px;
+  resize:vertical;
+  line-height:1.5;
+}
+
+.field-help {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.5;
+  margin-top:6px;
+}
+
+.character-count {
+  color:var(--muted);
+  font-size:12px;
+  text-align:right;
+  margin-top:5px;
+}
+
+fieldset {
+  border:0;
+  min-width:0;
+}
+
+/* CHECKBOXES */
+
+.check-row {
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  font-size:13px;
+  line-height:1.5;
+  margin:16px 0;
+}
+
+.check-row input {
+  width:18px;
+  height:18px;
+  flex:0 0 18px;
+  margin-top:2px;
+  accent-color:var(--green);
+  cursor:pointer;
+}
+
+.terms-link {
+  color:var(--green);
+  font-weight:700;
+  text-decoration:underline;
+}
+
+/* SUBMIT */
+
+.submit-btn {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  width:100%;
+  border:0;
+  border-radius:12px;
+  padding:16px 18px;
+  margin-top:22px;
+  color:#fff;
+  background:var(--green);
+  font-size:16px;
+  font-weight:900;
+  cursor:pointer;
+}
+
+.submit-btn:hover:not(:disabled) {
+  background:var(--green-dark);
+}
+
+.submit-btn:disabled {
+  background:#a1ada5;
+  cursor:not-allowed;
+}
+
+.submit-note {
+  color:var(--muted);
+  font-size:12px;
+  text-align:center;
+  line-height:1.7;
+  margin-top:12px;
+}
+
+.entry-status {
+  background:#eef4ef;
+  color:var(--green);
+  padding:13px;
+  border-radius:9px;
+  font-size:13px;
+  line-height:1.5;
+  margin-bottom:18px;
+}
+
+.honeypot {
+  position:absolute;
+  left:-9999px;
+}
+
+/* SAFETY */
+
+.safety-note {
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  padding:14px;
+  margin-top:23px;
+  border-radius:10px;
+  background:#f5f7f5;
+  color:#58645c;
+  font-size:12px;
+  line-height:1.6;
+}
+
+.safety-note i {
+  color:var(--green);
+  margin-top:3px;
+}
+
+/* TERMS */
+
+.terms {
+  background:#fff;
+  padding:18px 20px;
+  margin-top:18px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  scroll-margin-top:20px;
+}
+
+.terms summary {
+  cursor:pointer;
+  font-size:15px;
+  font-weight:700;
+}
+
+.terms-body {
+  padding-top:15px;
+  color:#555;
+  font-size:13px;
+  line-height:1.7;
+}
+
+.terms-body h3 {
+  color:#222;
+  font-size:14px;
+  margin:18px 0 6px;
+}
+
+.terms-body p {
+  margin-bottom:10px;
+}
+
+.terms-body ul {
+  margin:10px 0;
+  padding-left:20px;
+}
+
+.terms-body a {
+  color:var(--green);
+  text-decoration:underline;
+  overflow-wrap:anywhere;
+}
+
+footer {
+  text-align:center;
+  padding:25px 10px 0;
+  color:#777;
+  font-size:12px;
+  line-height:1.8;
+}
+
+/* MOBILE */
+
+@media(max-width:600px) {
+
+  header {
+    padding:14px 16px;
+  }
+
+  .brand {
+    font-size:17px;
+  }
+
+  .home-link {
+    font-size:12px;
+  }
+
+  main {
+    padding:16px 12px 35px;
+  }
+
+  .hero {
+    padding:28px 20px;
+  }
+
+  .hero-gift {
+    font-size:52px;
+  }
+
+  .hero p {
+    font-size:14px;
+  }
+
+  .form-content {
+    padding:22px 18px;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+
+    <a class="brand" href="index.html">
+      <span class="brand-mark">
+        <i class="fas fa-play"></i>
+      </span>
+      GuessingGames.com
+    </a>
+
+    <a class="home-link" href="index.html">
+      <i class="fas fa-arrow-left"></i> Home
+    </a>
+
+  </div>
+</header>
+
+<main>
+
+  <div class="giveaway-card">
+
+    <section class="hero">
+
+      <div class="hero-inner">
+
+        <div class="hero-gift" aria-hidden="true">
+          🎁
+        </div>
+
+        <div class="kicker">
+          DECEMBER 1–25, 2026
+        </div>
+
+        <h1>25 Days of Giving</h1>
+
+        <p>
+          Every day until Christmas, I'm giving someone
+          a special gift! Tell me what's on your Christmas
+          list, and you might be next.
+        </p>
+
+        <div class="day-counter" id="dayCounter">
+          Christmas Giveaway 2026
+        </div>
+
+      </div>
+
+    </section>
+
+    <section class="form-content">
+
+      <h2 class="form-heading">
+        What's your Christmas wish?
+      </h2>
+
+      <p class="form-intro">
+        Enter once for all remaining daily giveaways.
+        Good luck, and happy holidays!
+      </p>
+
+      <div class="entry-status" id="entryStatus" role="status">
+        Entries are not open yet.
+      </div>
+
+      <form
+        id="giveawayForm"
+        action="https://formsubmit.co/partnerships@colbymartel.com"
+        method="POST"
+      >
+
+        <!-- EMAIL DELIVERY SETTINGS -->
+
+        <input
+          type="hidden"
+          name="_subject"
+          value="New Christmas Giveaway Entry"
+        >
+
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="true">
+
+        <div class="honeypot" aria-hidden="true">
+          <input
+            type="text"
+            name="_honey"
+            tabindex="-1"
+            autocomplete="off"
+          >
+        </div>
+
+        <fieldset id="entryFields" disabled>
+
+          <!-- NAME -->
+
+          <div class="field">
+
+            <label for="name">
+              Full name <span class="required">*</span>
+            </label>
+
+            <input
+              type="text"
+              id="name"
+              name="name"
+              placeholder="Your name"
+              autocomplete="name"
+              maxlength="100"
+              required
+            >
+
+          </div>
+
+          <!-- EMAIL -->
+
+          <div class="field">
+
+            <label for="email">
+              Email address <span class="required">*</span>
+            </label>
+
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="Your email"
+              autocomplete="email"
+              maxlength="254"
+              required
+            >
+
+            <div class="field-help">
+              I'll use this to contact you if you're selected.
+            </div>
+
+          </div>
+
+          <!-- COUNTRY -->
+
+          <div class="field">
+
+            <label for="country">
+              Country <span class="required">*</span>
+            </label>
+
+            <input
+              type="text"
+              id="country"
+              name="country"
+              placeholder="Where do you live?"
+              autocomplete="country-name"
+              maxlength="100"
+              required
+            >
+
+          </div>
+
+          <!-- CHRISTMAS WISH -->
+
+          <div class="field">
+
+            <label for="wish">
+              What do you want for Christmas?
+              <span class="required">*</span>
+            </label>
+
+            <textarea
+              id="wish"
+              name="christmas_wish"
+              maxlength="1000"
+              placeholder="Tell me what gift you'd love to receive and why it would mean something to you..."
+              required
+            ></textarea>
+
+            <div class="character-count">
+              <span id="charCount">0</span>/1000
+            </div>
+
+            <div class="field-help">
+              A few sentences is perfect! Please don't
+              include sensitive personal information.
+            </div>
+
+          </div>
+
+          <!-- PRODUCT LINK -->
+
+          <div class="field">
+
+            <label for="giftLink">
+              Link to your gift
+              <span class="optional">(optional)</span>
+            </label>
+
+            <input
+              type="url"
+              id="giftLink"
+              name="gift_link"
+              maxlength="1000"
+              placeholder="https://..."
+            >
+
+          </div>
+
+          <!-- ELIGIBILITY -->
+
+          <label class="check-row">
+
+            <input
+              type="checkbox"
+              name="eligibility_confirmed"
+              value="Yes"
+              required
+            >
+
+            <span>
+              I am at least 18 years old, have reached
+              the age of majority where I live, and meet
+              the residency requirements.
+            </span>
+
+          </label>
+
+          <!-- TERMS -->
+
+          <div class="check-row">
+
+            <input
+              type="checkbox"
+              id="acceptTerms"
+              name="terms_accepted"
+              value="Yes"
+              required
+            >
+
+            <div>
+
+              <label for="acceptTerms">
+                I have read and agree to the
+              </label>
+
+              <a
+                class="terms-link"
+                href="#terms"
+                id="termsLink"
+              >
+                Official Rules and Privacy Notice.
+              </a>
+
+            </div>
+
+          </div>
+
+          <input
+            type="hidden"
+            name="rules_version"
+            value="Christmas-2026-v1"
+          >
+
+        </fieldset>
+
+        <button
+          type="submit"
+          class="submit-btn"
+          id="submitBtn"
+          disabled
+        >
+          <i class="fas fa-gift"></i>
+          Submit My Christmas Wish
+        </button>
+
+        <p class="submit-note">
+          One entry per person. No purchase necessary.
+          <br>
+          No subscription or social media engagement required.
+        </p>
+
+      </form>
+
+      <div class="safety-note">
+
+        <i class="fas fa-shield-halved"></i>
+
+        <span>
+          Stay safe! I'll never ask you to pay to claim
+          a gift or request your password or banking
+          information.
+        </span>
+
+      </div>
+
+    </section>
+
+  </div>
+
+  <!-- TERMS AND CONDITIONS -->
+
+  <details class="terms" id="terms">
+
+    <summary>
+      Official Rules, Terms &amp; Privacy Notice
+    </summary>
+
+    <div class="terms-body">
+
+      <p id="draftNotice">
+        <strong>
+          Draft rules — giveaway entries are not yet open.
+        </strong>
+      </p>
+
+      <p>
+        <strong>
+          NO PURCHASE NECESSARY TO ENTER OR WIN.
+        </strong>
+        A purchase, payment, subscription, like, follow
+        or other social media engagement will not improve
+        your chances of receiving a prize.
+      </p>
+
+      <h3>1. Organizer</h3>
+
+      <p>
+        The 25 Days of Giving holiday giveaway
+        is organized by
+        <span id="ruleSponsor">[LEGAL SPONSOR NAME]</span>,
+        operating GuessingGames.com, with a mailing
+        address of
+        <span id="ruleAddress">[SPONSOR ADDRESS]</span>.
+      </p>
+
+      <h3>2. Eligibility</h3>
+
+      <p>
+        Open to legal residents of
+        <span id="ruleLocations">[ELIGIBLE LOCATIONS]</span>
+        who are at least 18 years old and have reached
+        the age of majority in their jurisdiction.
+      </p>
+
+      <p>
+        Employees and contractors involved in administering
+        the giveaway, their immediate families and household
+        members are not eligible. Void where prohibited
+        or restricted by law.
+      </p>
+
+      <h3>3. Giveaway Period</h3>
+
+      <p>
+        Entries open December 1, 2026, at 12:00 AM
+        Eastern Time and close December 25, 2026,
+        at 12:00 PM Eastern Time.
+      </p>
+
+      <p>
+        One recipient will be selected each day,
+        December 1 through December 25, from eligible
+        entries received by 12:00 PM Eastern Time
+        that day.
+      </p>
+
+      <p>
+        Entries received after a daily cutoff remain
+        eligible for subsequent daily selections.
+        Entries received after the final cutoff
+        are ineligible.
+      </p>
+
+      <h3>4. How to Enter</h3>
+
+      <p>
+        Complete the official giveaway form with your
+        name, valid email address, country of residence
+        and a brief description of your Christmas wish.
+        Providing a gift link is optional.
+      </p>
+
+      <p>
+        Limit one entry per person for the entire
+        giveaway period. Eligible non-winning entries
+        carry forward to subsequent daily selections.
+        Each person may receive a maximum of one prize.
+      </p>
+
+      <p>
+        Duplicate, automated, fraudulent or incomplete
+        entries may be disqualified.
+      </p>
+
+      <h3>5. Recipient Selection</h3>
+
+      <p>
+        This giveaway is a judged holiday wish contest.
+        Recipients are selected based on their submitted
+        Christmas wishes, not by random drawing.
+      </p>
+
+      <p>
+        Eligible entries will be evaluated using
+        the following criteria:
+      </p>
+
+      <ul>
+        <li>Personal significance of the wish: 40%</li>
+        <li>Clarity and thoughtfulness: 30%</li>
+        <li>Feasibility of fulfilling the wish: 30%</li>
+      </ul>
+
+      <p>
+        The highest-scoring eligible entrant who has
+        not previously received a prize will be selected
+        for that day's giveaway.
+      </p>
+
+      <p>
+        Ties will be resolved using the personal
+        significance score, followed by the clarity
+        and thoughtfulness score. An additional judge
+        will evaluate any remaining tied entries using
+        the same criteria.
+      </p>
+
+      <p>
+        Submitting an entry does not guarantee
+        receipt of a gift.
+      </p>
+
+      <h3>6. Prizes</h3>
+
+      <p>
+        Up to 25 recipients will receive holiday gifts,
+        subject to sufficient eligible entries.
+      </p>
+
+      <p>
+        Available prize descriptions:
+        <span id="rulePrizes">[PRIZE DESCRIPTIONS]</span>.
+      </p>
+
+      <p>
+        Maximum individual prize value:
+        <span id="ruleMaxValue">[MAXIMUM PRIZE VALUE]</span>.
+      </p>
+
+      <p>
+        Total approximate retail value of all prizes:
+        <span id="ruleTotalValue">[TOTAL PRIZE VALUE]</span>.
+      </p>
+
+      <p>
+        Gifts are subject to availability, lawful
+        shipping and the stated prize limits.
+        The organizer may substitute a prize of
+        equal or greater value if necessary.
+      </p>
+
+      <p>
+        Prizes may not be exchanged for cash or
+        transferred unless expressly permitted by
+        the organizer.
+      </p>
+
+      <h3>7. Recipient Notification</h3>
+
+      <p>
+        Potential recipients will be contacted privately
+        using the email address provided in their entry.
+      </p>
+
+      <p>
+        Recipients must respond within seven days
+        and complete reasonable eligibility verification.
+        If a recipient is ineligible or fails to respond,
+        an alternate recipient may be selected using
+        the same judging criteria.
+      </p>
+
+      <h3>8. Shipping and Taxes</h3>
+
+      <p>
+        Standard delivery costs within eligible locations
+        will be covered by the organizer.
+        Recipients are responsible for applicable taxes,
+        except where prohibited by law.
+      </p>
+
+      <p>
+        Shipping information will only be requested
+        from confirmed recipients.
+        Gifts may arrive after Christmas.
+      </p>
+
+      <h3>9. Publicity and Video Content</h3>
+
+      <p>
+        Your submission will not automatically be
+        made public.
+      </p>
+
+      <p>
+        The organizer may separately request permission
+        to feature a recipient's story, name, image
+        or reaction in videos or social media content.
+        Publicity consent is voluntary and is not
+        a condition of receiving a prize.
+      </p>
+
+      <h3>10. Privacy Notice</h3>
+
+      <p>
+        The organizer collects your name, email address,
+        country, Christmas wish, optional gift link
+        and eligibility and rules confirmations
+        to administer this giveaway.
+      </p>
+
+      <p>
+        Your information will be used to review entries,
+        verify eligibility, contact recipients,
+        fulfill prizes and comply with applicable law.
+      </p>
+
+      <p>
+        Entries are processed through FormSubmit,
+        a third-party form processing service,
+        and delivered to the organizer's email inbox.
+        Information may be shared with service
+        providers as necessary for administration
+        and prize delivery.
+      </p>
+
+      <p>
+        Your information will not be sold or used
+        to subscribe you to marketing communications
+        without separate permission.
+      </p>
+
+      <p>
+        The organizer's entry records will be retained
+        for up to 90 days after the giveaway concludes,
+        unless longer retention is necessary for
+        legal, tax or fulfillment obligations.
+        Third-party services may have separate
+        retention policies.
+      </p>
+
+      <p>
+        To request access, correction or deletion
+        of your information, contact
+        <a href="mailto:partnerships@colbymartel.com">
+          partnerships@colbymartel.com
+        </a>.
+        Applicable privacy rights and legal
+        retention requirements will be respected.
+      </p>
+
+      <h3>11. Platform Disclaimer</h3>
+
+      <p>
+        This giveaway is not sponsored, endorsed,
+        administered by or associated with YouTube,
+        Instagram, TikTok, Facebook or their respective
+        parent companies.
+      </p>
+
+      <p>
+        To the extent permitted by applicable law,
+        entrants release these platforms from liability
+        arising from the giveaway.
+      </p>
+
+      <p>
+        All entries must comply with applicable
+        <a
+          href="https://www.youtube.com/howyoutubeworks/policies/community-guidelines/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          YouTube Community Guidelines
+        </a>.
+        Entries that violate these guidelines may
+        be disqualified.
+      </p>
+
+      <h3>12. General Conditions</h3>
+
+      <p>
+        The organizer may suspend or modify the
+        giveaway if fraud, technical failure or
+        circumstances beyond reasonable control
+        prevent its fair administration, subject
+        to applicable law.
+      </p>
+
+      <p>
+        Nothing in these rules limits rights that
+        cannot legally be waived.
+      </p>
+
+      <h3>13. Contact</h3>
+
+      <p>
+        Giveaway questions and recipient-list requests
+        may be directed to
+        <a href="mailto:partnerships@colbymartel.com">
+          partnerships@colbymartel.com
+        </a>.
+      </p>
+
+    </div>
+
+  </details>
+
+  <footer>
+    © 2026 GuessingGames.com · Colby Martel
+    <br>
+    <a href="index.html">Return to homepage</a>
+  </footer>
+
+</main>
+
+<script>
+
+/* ==========================================
+   GIVEAWAY CONFIGURATION
+
+   Complete the settings and finalize the rules
+   before enabling submissions.
+========================================== */
+
+const CONFIG = {
+
+  enabled: false,
+
+  opensAt: "2026-12-01T00:00:00-05:00",
+
+  closesAt: "2026-12-25T12:00:00-05:00",
+
+  sponsorName: "",
+
+  sponsorAddress: "",
+
+  eligibleLocations: "",
+
+  prizeDescriptions: "",
+
+  maximumPrizeValue: "",
+
+  totalPrizeValue: ""
+
+};
+
+/* ELEMENTS */
+
+const form = document.getElementById("giveawayForm");
+const fields = document.getElementById("entryFields");
+const wish = document.getElementById("wish");
+const count = document.getElementById("charCount");
+const submitBtn = document.getElementById("submitBtn");
+const status = document.getElementById("entryStatus");
+const terms = document.getElementById("terms");
+const counter = document.getElementById("dayCounter");
+
+/* POPULATE RULES */
+
+const ruleFields = {
+
+  ruleSponsor: CONFIG.sponsorName,
+
+  ruleAddress: CONFIG.sponsorAddress,
+
+  ruleLocations: CONFIG.eligibleLocations,
+
+  rulePrizes: CONFIG.prizeDescriptions,
+
+  ruleMaxValue: CONFIG.maximumPrizeValue,
+
+  ruleTotalValue: CONFIG.totalPrizeValue
+
+};
+
+Object.entries(ruleFields).forEach(([id,value]) => {
+
+  if (String(value).trim()) {
+    document.getElementById(id).textContent = value;
+  }
+
+});
+
+function rulesAreComplete() {
+
+  return Object.values(ruleFields).every(value =>
+    String(value).trim().length > 0
+  );
+
+}
+
+function entriesAreOpen() {
+
+  const now = Date.now();
+
+  return CONFIG.enabled &&
+    rulesAreComplete() &&
+    now >= Date.parse(CONFIG.opensAt) &&
+    now < Date.parse(CONFIG.closesAt);
+
+}
+
+/* DAILY COUNTER */
+
+function updateDayCounter() {
+
+  const now = Date.now();
+
+  if (now < Date.parse(CONFIG.opensAt)) {
+
+    counter.textContent = "Starts December 1";
+
+  } else if (now >= Date.parse(CONFIG.closesAt)) {
+
+    counter.textContent = "Happy Holidays!";
+
+  } else {
+
+    const easternDay = new Intl.DateTimeFormat(
+      "en-US",
+      {
+        timeZone:"America/New_York",
+        day:"numeric"
+      }
+    ).format(new Date());
+
+    counter.textContent =
+      "Day " + easternDay + " of 25";
+
+  }
+
+}
+
+/* ENTRY STATUS */
+
+function updateStatus() {
+
+  const open = entriesAreOpen();
+
+  fields.disabled = !open;
+  submitBtn.disabled = !open;
+
+  document.getElementById("draftNotice").hidden =
+    CONFIG.enabled && rulesAreComplete();
+
+  if (!CONFIG.enabled || !rulesAreComplete()) {
+
+    status.hidden = false;
+
+    status.textContent =
+      "Entries are not open yet. Check back soon!";
+
+  } else if (Date.now() < Date.parse(CONFIG.opensAt)) {
+
+    status.hidden = false;
+
+    status.textContent =
+      "The giveaway opens December 1!";
+
+  } else if (Date.now() >= Date.parse(CONFIG.closesAt)) {
+
+    status.hidden = false;
+
+    status.textContent =
+      "Entries are closed. Thank you and happy holidays!";
+
+  } else {
+
+    status.hidden = true;
+
+  }
+
+  updateDayCounter();
+
+}
+
+/* CHARACTER COUNTER */
+
+wish.addEventListener("input", () => {
+
+  count.textContent = wish.value.length;
+
+});
+
+/* EXPAND TERMS */
+
+document.getElementById("termsLink")
+  .addEventListener("click", event => {
+
+    event.preventDefault();
+
+    terms.open = true;
+
+    terms.scrollIntoView({
+      behavior:"smooth",
+      block:"start"
+    });
+
+  });
+
+/* FORM VALIDATION */
+
+form.addEventListener("submit", event => {
+
+  if (!entriesAreOpen()) {
+
+    event.preventDefault();
+    updateStatus();
+    return;
+
+  }
+
+  const requiredText = [
+    document.getElementById("name"),
+    document.getElementById("country"),
+    wish
+  ];
+
+  for (const field of requiredText) {
+
+    if (!field.value.trim()) {
+
+      event.preventDefault();
+
+      field.setCustomValidity(
+        "Please complete this field."
+      );
+
+      field.reportValidity();
+      return;
+
+    }
+
+  }
+
+  const giftLink =
+    document.getElementById("giftLink");
+
+  if (giftLink.value.trim()) {
+
+    try {
+
+      const url = new URL(giftLink.value.trim());
+
+      if (!["http:","https:"].includes(url.protocol)) {
+
+        throw new Error("Invalid URL");
+
+      }
+
+    } catch {
+
+      event.preventDefault();
+
+      giftLink.setCustomValidity(
+        "Please enter a valid product link."
+      );
+
+      giftLink.reportValidity();
+
+      return;
+
+    }
+
+  }
+
+  submitBtn.disabled = true;
+
+  submitBtn.innerHTML =
+    '<i class="fas fa-spinner fa-spin"></i> Submitting...';
+
+});
+
+/* RESET VALIDATION */
+
+document.querySelectorAll(
+  "#giveawayForm input, #giveawayForm textarea"
+).forEach(field => {
+
+  field.addEventListener("input", () => {
+
+    field.setCustomValidity("");
+
+  });
+
+});
+
+/* RESTORE PAGE */
+
+window.addEventListener("pageshow", () => {
+
+  submitBtn.innerHTML =
+    '<i class="fas fa-gift"></i> Submit My Christmas Wish';
+
+  count.textContent = wish.value.length;
+
+  updateStatus();
+
+});
+
+updateStatus();
+
+</script>
+
+</body>
+</html>
