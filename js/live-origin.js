@@ -8,6 +8,10 @@
     return location.hostname || "localhost";
   }
 
+  function isLoopbackHost(host) {
+    return host === "localhost" || host === "127.0.0.1" || host === "::1";
+  }
+
   function candidates() {
     const list = [];
     if (location.protocol === "http:" || location.protocol === "https:") {
@@ -16,8 +20,11 @@
     const host = pageHost();
     for (const port of [3000, 3001, 3002]) {
       list.push(`http://${host}:${port}`);
-      if (host !== "127.0.0.1") list.push(`http://127.0.0.1:${port}`);
-      if (host !== "localhost") list.push(`http://localhost:${port}`);
+      // Phones must keep talking to the Mac they opened. Loopback on a phone is the phone itself.
+      if (isLoopbackHost(host)) {
+        if (host !== "127.0.0.1") list.push(`http://127.0.0.1:${port}`);
+        if (host !== "localhost") list.push(`http://localhost:${port}`);
+      }
     }
     return [...new Set(list)];
   }
@@ -54,17 +61,23 @@
     });
   }
 
+  async function useOrigin(origin) {
+    resolvedOrigin = origin;
+    if (typeof io !== "function") {
+      await loadScript(`${origin}/socket.io/socket.io.js`);
+    }
+    return origin;
+  }
+
   async function discover() {
+    if (location.protocol === "http:" || location.protocol === "https:") {
+      const sameOrigin = await probe(location.origin);
+      if (sameOrigin) return useOrigin(sameOrigin);
+    }
     for (let attempt = 0; attempt < RETRY_COUNT; attempt += 1) {
       const found = await Promise.all(candidates().map(probe));
       const origin = found.find(Boolean) || null;
-      if (origin) {
-        resolvedOrigin = origin;
-        if (typeof io !== "function") {
-          await loadScript(`${origin}/socket.io/socket.io.js`);
-        }
-        return origin;
-      }
+      if (origin) return useOrigin(origin);
       await new Promise((resolve) => setTimeout(resolve, RETRY_MS));
     }
     resolvedOrigin = null;

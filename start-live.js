@@ -83,9 +83,11 @@ function ensureDependencies() {
 async function main() {
   const running = await findRunningPort();
   if (running) {
+    const info = await fetchInfo(running);
     console.log(`Guessing Games Live already running`);
     console.log(`Host screen:  http://localhost:${running}/host.html`);
     console.log(`Player join:  http://localhost:${running}/play.html`);
+    if (info && info.joinUrl) console.log(`Phone join:   ${info.joinUrl}`);
     return;
   }
 

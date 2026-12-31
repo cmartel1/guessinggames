@@ -14,7 +14,7 @@ The host, player, and live home pages sit next to the other HTML files in this f
 
 Open the `guessinggames` folder in VS Code. The workspace task starts the live game server automatically. If VS Code asks to allow automatic tasks, choose Allow.
 
-Then open:
+Then open the host screen from the game server, for example `http://localhost:3001/host.html`. Port `3000` may already be a different local server.
 
 - Host screen: `host.html`
 - Player join: `play.html`
@@ -38,7 +38,7 @@ Local VS Code use unlocks with `host`. To use a different password, set `ADMIN_P
 4. Players scan the QR code, or open the join link, then enter a nickname.
 5. When at least one player is in, the host taps **Start game**.
 
-The QR code and join link use this Mac's Wi-Fi address and the port the game server is on, such as `http://192.168.1.5:3001/play.html`. Phones cannot use `localhost` or `127.0.0.1`. The Mac and the phone must be on the same Wi-Fi.
+The QR code and join link use this Mac's Wi-Fi address and the port the game server is on, such as `http://192.168.1.5:3001/play.html`. Phones cannot use `localhost`, `127.0.0.1`, Live Server, or port `3000` when that port is only available on this Mac. The Mac and the phone must be on the same Wi-Fi. Refresh the host lobby if the address under the QR code is not the Wi-Fi address.
 
 If a phone cannot open the QR link, confirm the phone is on the same network and that the computer firewall allows the game server port.
 

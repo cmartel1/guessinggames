@@ -43,20 +43,41 @@ app.use((req, res, next) => {
   }
   next();
 });
-app.use("/css", express.static(path.join(ROOT, "css")));
-app.use("/js", express.static(path.join(ROOT, "js")));
+function noStore(_req, res, next) {
+  res.setHeader("Cache-Control", "no-store");
+  next();
+}
+
+app.use("/css", noStore, express.static(path.join(ROOT, "css")));
+app.use("/js", noStore, express.static(path.join(ROOT, "js")));
 app.get("/og.jpg", (_req, res) => {
   res.sendFile(path.join(ROOT, "og.jpg"));
 });
 
+function isIPv4(net) {
+  return net && (net.family === "IPv4" || net.family === 4) && !net.internal;
+}
+
+function isPrivateLan(ip) {
+  return (
+    ip.startsWith("192.168.") ||
+    ip.startsWith("10.") ||
+    /^172\.(1[6-9]|2\d|3[0-1])\./.test(ip)
+  );
+}
+
 function lanIPv4() {
   const nets = os.networkInterfaces();
-  for (const entries of Object.values(nets)) {
+  const wifi = [];
+  const other = [];
+  for (const [name, entries] of Object.entries(nets)) {
     for (const net of entries || []) {
-      if (net.family === "IPv4" && !net.internal) return net.address;
+      if (!isIPv4(net)) continue;
+      if (/^(en|eth|wlan)\d*$/i.test(name) || name === "en0") wifi.push(net.address);
+      else other.push(net.address);
     }
   }
-  return "127.0.0.1";
+  return wifi.find(isPrivateLan) || other.find(isPrivateLan) || wifi[0] || other[0] || "127.0.0.1";
 }
 
 function isLoopbackHost(hostname) {
@@ -125,14 +146,17 @@ app.get("/api/qr", async (req, res) => {
 });
 
 app.get(["/", "/livegame.html"], (_req, res) => {
+  res.setHeader("Cache-Control", "no-store");
   res.sendFile(path.join(ROOT, "livegame.html"));
 });
 
 app.get(["/host", "/host.html"], (_req, res) => {
+  res.setHeader("Cache-Control", "no-store");
   res.sendFile(path.join(ROOT, "host.html"));
 });
 
 app.get(["/play", "/play.html"], (_req, res) => {
+  res.setHeader("Cache-Control", "no-store");
   res.sendFile(path.join(ROOT, "play.html"));
 });
 

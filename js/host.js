@@ -13,7 +13,7 @@
 
   let state = null;
   let timerHandle = null;
-  let joinInfoLoaded = false;
+  let joinInfoTimer = null;
 
   function show(name) {
     Object.entries(views).forEach(([key, el]) => {
@@ -25,13 +25,44 @@
     document.getElementById(id).textContent = message || "";
   }
 
+  function isPhoneJoinUrl(value) {
+    try {
+      const url = new URL(String(value || ""));
+      const host = url.hostname;
+      return (
+        (url.protocol === "http:" || url.protocol === "https:") &&
+        (url.pathname === "/play" || url.pathname === "/play.html") &&
+        host !== "localhost" &&
+        host !== "127.0.0.1" &&
+        host !== "::1"
+      );
+    } catch (_error) {
+      return false;
+    }
+  }
+
   async function loadJoinInfo() {
-    if (joinInfoLoaded) return;
-    const info = await fetch(GuessingGamesLive.gameUrl("/api/info")).then((res) => res.json());
+    const info = await fetch(GuessingGamesLive.gameUrl("/api/info"), { cache: "no-store" }).then((res) => res.json());
     const joinUrl = info.joinUrl;
-    document.getElementById("joinUrl").textContent = joinUrl;
-    document.getElementById("qrImage").src = GuessingGamesLive.gameUrl(`/api/qr?u=${encodeURIComponent(joinUrl)}`);
-    joinInfoLoaded = true;
+    if (!isPhoneJoinUrl(joinUrl)) {
+      setError("lobbyError", "The join link is not a phone address yet. Refresh this page.");
+      return;
+    }
+    const joinEl = document.getElementById("joinUrl");
+    joinEl.textContent = "";
+    const link = document.createElement("a");
+    link.href = joinUrl;
+    link.textContent = joinUrl;
+    joinEl.appendChild(link);
+    document.getElementById("qrImage").src = GuessingGamesLive.gameUrl(
+      `/api/qr?u=${encodeURIComponent(joinUrl)}&t=${Date.now()}`
+    );
+    setError("lobbyError", "");
+    if (!joinInfoTimer) {
+      joinInfoTimer = setInterval(() => {
+        if (state && state.phase === "lobby") loadJoinInfo().catch(() => {});
+      }, 4000);
+    }
   }
 
   function renderPlayers(players) {
