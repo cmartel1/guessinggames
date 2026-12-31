@@ -1,0 +1,42 @@
+{
+	"folders": [
+		{
+			"path": "."
+		}
+	],
+	"settings": {
+		"liveServer.settings.port": 5502,
+		"liveServer.settings.multiRootWorkspaceName": "guessinggames"
+	},
+	"tasks": {
+		"version": "2.0.0",
+		"tasks": [
+			{
+				"label": "Start Guessing Games Live server",
+				"type": "shell",
+				"command": "node start-live.js",
+				"options": {
+					"cwd": "${workspaceFolder}"
+				},
+				"isBackground": true,
+				"runOptions": {
+					"runOn": "folderOpen"
+				},
+				"presentation": {
+					"reveal": "silent",
+					"panel": "dedicated"
+				},
+				"problemMatcher": {
+					"pattern": {
+						"regexp": "^$"
+					},
+					"background": {
+						"activeOnStart": true,
+						"beginsPattern": ".",
+						"endsPattern": "Guessing Games Live (already running|running)"
+					}
+				}
+			}
+		]
+	}
+}

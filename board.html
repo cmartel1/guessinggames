@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Person, Place or Thing | GuessingGames.com</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#fff;
+  --surface:#f2f2f2;
+  --surface-hover:#e5e5e5;
+  --text:#0f0f0f;
+  --muted:#606060;
+  --line:#e5e5e5;
+  --accent:#3b7bbf;
+  --accent-dark:#2d5f8f;
+  --topbar:64px;
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+body {
+  background:var(--bg); color:var(--text);
+  font-family:"Roboto",Arial,sans-serif;
+}
+button,a { -webkit-tap-highlight-color:transparent; }
+a { color:inherit; text-decoration:none; }
+button { font:inherit; cursor:pointer; border:0; }
+button:focus-visible,a:focus-visible { outline:3px solid var(--accent-dark); outline-offset:5px; }
+button:disabled { cursor:default; opacity:.5; }
+[hidden] { display:none!important; }
+
+.topbar {
+  height:var(--topbar); padding:0 clamp(16px,3vw,36px);
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  border-bottom:1px solid var(--line);
+}
+.brand { display:flex; align-items:center; gap:8px; font-size:20px; font-weight:900; letter-spacing:-.7px; white-space:nowrap; }
+.brand-mark { width:31px; height:22px; border-radius:7px; background:var(--accent); color:#fff; display:grid; place-items:center; font-size:11px; }
+.brand-domain { color:var(--muted); font-size:10px; font-weight:500; letter-spacing:0; margin-left:-5px; transform:translateY(-7px); }
+.pill { background:var(--surface); color:var(--text); border-radius:24px; padding:12px 20px; font-size:14px; font-weight:700; white-space:nowrap; }
+.pill:not(:disabled):hover { background:var(--surface-hover); }
+
+main { min-height:calc(100svh - var(--topbar)); display:grid; place-items:center; padding:24px clamp(16px,3vw,42px); }
+.stage { width:min(100%,1450px); text-align:center; }
+h1 { font-size:clamp(32px,5vw,72px); font-weight:900; letter-spacing:-.045em; line-height:1.1; margin-bottom:clamp(22px,4vh,44px); }
+.board { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(12px,2vw,26px); }
+.tile {
+  position:relative; isolation:isolate; width:100%;
+  min-height:clamp(200px,44vh,440px);
+  padding:20px 10px; overflow:hidden;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:clamp(8px,1.8vh,20px);
+  color:var(--accent-dark); background:#eaf3fd;
+  border:2px solid #bfd7ef; border-radius:20px;
+  transition:background .2s,border-color .2s,color .2s,transform .2s,opacity .2s,box-shadow .2s;
+}
+.tile:hover { background:#dcecff; border-color:var(--accent); transform:translateY(-3px); }
+.category-name { font-size:clamp(29px,5.2vw,80px); font-weight:900; letter-spacing:-.06em; line-height:1; }
+.symbol { display:block; width:clamp(60px,10vw,145px); aspect-ratio:1; color:inherit; font-size:clamp(60px,9vw,132px); line-height:1.15; font-family:Arial,sans-serif; }
+.tile.selected {
+  color:white; background:var(--accent); border-color:var(--accent);
+  box-shadow:0 8px 28px #3b7bbf42; animation:select .35s ease-out;
+}
+.board.has-selection .tile:not(.selected) {
+  background:var(--surface); color:#777; border-color:var(--line);
+}
+.board.has-selection .tile:not(.selected):hover { opacity:1; background:#eaf3fd; color:var(--accent-dark); border-color:var(--accent); }
+@keyframes select { 0% { transform:scale(.98); } 45% { transform:scale(1.025); } 100% { transform:scale(1); } }
+
+.controls { margin-top:clamp(16px,3vh,28px); display:flex; justify-content:center; }
+.status { color:var(--muted); margin-top:12px; min-height:1.3em; font-size:15px; font-weight:500; }
+@media(max-width:680px) {
+  .brand { font-size:16px; gap:6px; }
+  .topbar { padding-inline:12px; }
+  .pill { padding:10px 14px; font-size:13px; }
+  .board { grid-template-columns:1fr; gap:10px; }
+  .tile { min-height:clamp(100px,19vh,175px); flex-direction:row; gap:14px; border-radius:14px; }
+  .symbol { width:64px; font-size:55px; }
+  .category-name { font-size:clamp(34px,9vw,60px); }
+  main { padding-block:15px; }
+}
+@media(max-height:540px) and (min-width:681px) {
+  main { padding-block:12px; }
+  h1 { margin-bottom:15px; font-size:clamp(28px,4vw,48px); }
+  .tile { min-height:34vh; gap:6px; }
+  .symbol { width:clamp(48px,9vh,80px); font-size:clamp(48px,9vh,80px); }
+  .category-name { font-size:clamp(30px,5vw,55px); }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after { animation:none!important; transition:none!important; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="https://guessinggames.com/" aria-label="GuessingGames.com home">
+    <span class="brand-mark" aria-hidden="true">▶</span>
+    <span>GuessingGames</span><span class="brand-domain">.com</span>
+  </a>
+  <button class="pill" type="button" id="fullscreen">Fullscreen</button>
+</header>
+<main>
+  <section class="stage" aria-labelledby="heading">
+    <h1 id="heading">Choose a Category</h1>
+    <div class="board" id="board">
+      <button class="tile" type="button" data-category="Person" aria-pressed="false">
+        <span class="symbol" aria-hidden="true">👤</span>
+        <span class="category-name">Person</span>
+      </button>
+      <button class="tile" type="button" data-category="Place" aria-pressed="false">
+        <span class="symbol" aria-hidden="true">🌎</span>
+        <span class="category-name">Place</span>
+      </button>
+      <button class="tile" type="button" data-category="Thing" aria-pressed="false">
+        <span class="symbol" aria-hidden="true">📦</span>
+        <span class="category-name">Thing</span>
+      </button>
+    </div>
+    <div class="controls">
+      <button class="pill" type="button" id="reset" disabled>Reset</button>
+    </div>
+    <p class="status" id="status" role="status" aria-live="polite">Click a category or press 1, 2 or 3.</p>
+  </section>
+</main>
+<script>
+const board = document.getElementById("board");
+const tiles = [...board.querySelectorAll(".tile")];
+const reset = document.getElementById("reset");
+const status = document.getElementById("status");
+const fullscreen = document.getElementById("fullscreen");
+let selected = null;
+
+const SFX_VOLUME = 0.45;
+let audioContext;
+function playDing() {
+  try {
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    if (!Audio) return;
+    audioContext ||= new Audio();
+    if (audioContext.state === "suspended") audioContext.resume().catch(()=>{});
+    const now = audioContext.currentTime;
+    for (const [frequency,duration,volume] of [[880,.65,.24],[1450,.32,.10],[2210,.18,.05]]) {
+      const osc = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      osc.frequency.value = frequency;
+      gain.gain.setValueAtTime(.0001, now);
+      gain.gain.exponentialRampToValueAtTime(Math.max(.0001,volume*SFX_VOLUME),now+.004);
+      gain.gain.exponentialRampToValueAtTime(.0001,now+duration);
+      osc.connect(gain); gain.connect(audioContext.destination);
+      osc.start(now); osc.stop(now+duration);
+    }
+  } catch {}
+}
+
+function selectCategory(category) {
+  if (category === selected) return;
+  selected = category;
+  board.classList.toggle("has-selection", selected !== null);
+  for (const tile of tiles) {
+    const active = tile.dataset.category === selected;
+    tile.classList.toggle("selected",active);
+    tile.setAttribute("aria-pressed",String(active));
+  }
+  reset.disabled = selected === null;
+  status.textContent = selected ? selected + " selected" : "Click a category or press 1, 2 or 3.";
+  if (selected) playDing();
+}
+tiles.forEach(tile=>tile.addEventListener("click",()=>selectCategory(tile.dataset.category)));
+reset.addEventListener("click",()=>selectCategory(null));
+
+document.addEventListener("keydown",event=>{
+  if (event.repeat || event.ctrlKey || event.metaKey || event.altKey ||
+      event.target.closest("input,textarea,select,[contenteditable]")) return;
+  const index = ["1","2","3"].indexOf(event.key);
+  if (index >= 0) { event.preventDefault(); selectCategory(tiles[index].dataset.category); }
+  else if (event.key.toLowerCase() === "r") { event.preventDefault(); selectCategory(null); }
+});
+if (!document.documentElement.requestFullscreen) fullscreen.hidden = true;
+fullscreen.addEventListener("click",async()=>{
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
+  } catch { status.textContent = "Fullscreen unavailable in this browser."; }
+});
+document.addEventListener("fullscreenchange",()=>{
+  fullscreen.textContent = document.fullscreenElement ? "Exit Fullscreen" : "Fullscreen";
+});
+</script>
+</body>
+</html>

@@ -1,1024 +1,703 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Movie & TV Selector | Guessing Games Live</title>
+
+<title>Category Selector | GuessingGames.com</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
 <style>
+
 :root {
-  --bg: #fff;
-  --surface: #f2f2f2;
-  --text: #0f0f0f;
-  --muted: #606060;
-  --line: #e5e5e5;
-  --accent: #3b7bbf;
-  --accent-dark: #2d5f8f;
-  --item-height: 92px;
+  --bg:#fff;
+  --surface:#f2f2f2;
+  --surface-hover:#e5e5e5;
+  --text:#0f0f0f;
+  --muted:#606060;
+  --line:#e5e5e5;
+  --accent:#3b7bbf;
+  --accent-dark:#2d5f8f;
+  --topbar:64px;
+  --row-h:clamp(56px,11vh,112px);
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
 
 body {
-  margin: 0;
-  min-height: 100vh;
-  background: var(--bg);
-  color: var(--text);
-  font-family: "Roboto", Arial, sans-serif;
+  font-family:"Roboto",Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
 }
 
-button { font: inherit; cursor: pointer; }
+a {
+  color:inherit;
+  text-decoration:none;
+}
+
+button {
+  font:inherit;
+  cursor:pointer;
+  border:0;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline:3px solid var(--accent);
+  outline-offset:4px;
+}
+
+button:disabled {
+  cursor:wait;
+  opacity:.65;
+}
+
+[hidden] {
+  display:none!important;
+}
+
+/* TOP BAR */
 
 .topbar {
-  height: 66px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 0 30px;
-  border-bottom: 1px solid var(--line);
-  background: #fff;
+  height:var(--topbar);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 clamp(16px,3vw,36px);
+  border-bottom:1px solid var(--line);
+  gap:12px;
 }
 
 .brand {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  font-weight: 900;
-  font-size: 20px;
-  letter-spacing: -.7px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-weight:900;
+  font-size:20px;
+  letter-spacing:-.7px;
+  white-space:nowrap;
 }
 
 .brand-mark {
-  width: 32px;
-  height: 25px;
-  border-radius: 7px;
-  background: var(--accent);
-  color: #fff;
-  display: grid;
-  place-items: center;
-  font-size: 12px;
+  width:31px;
+  height:22px;
+  border-radius:7px;
+  background:var(--accent);
+  color:#fff;
+  display:grid;
+  place-items:center;
+  font-size:11px;
 }
 
 .brand-domain {
-  font-size: 11px;
-  font-weight: 500;
-  color: var(--muted);
-  margin-left: -6px;
-  align-self: flex-start;
+  color:var(--muted);
+  font-size:10px;
+  font-weight:500;
+  letter-spacing:0;
+  margin-left:-5px;
+  transform:translateY(-7px);
 }
 
-.top-right {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+.pill {
+  border-radius:22px;
+  padding:11px 18px;
+  background:var(--surface);
+  color:var(--text);
+  font-size:14px;
+  font-weight:700;
+  white-space:nowrap;
 }
 
-.live-pill {
-  padding: 8px 13px;
-  border-radius: 30px;
-  background: var(--surface);
-  font-size: 12px;
-  font-weight: 900;
+.pill:hover {
+  background:var(--surface-hover);
 }
 
-.icon-button {
-  width: 40px;
-  height: 40px;
-  background: var(--surface);
-  border: 0;
-  border-radius: 50%;
-  color: var(--text);
-}
-
-.icon-button:hover { background: var(--line); }
+/* MAIN STAGE */
 
 main {
-  width: min(100%, 1050px);
-  margin: auto;
-  padding: 48px 22px 70px;
-  text-align: center;
+  min-height:calc(100svh - var(--topbar));
+  display:grid;
+  place-items:center;
+  padding:24px 20px;
 }
 
-.eyebrow {
-  color: var(--accent);
-  font-weight: 900;
-  letter-spacing: 2px;
-  font-size: 13px;
-  text-transform: uppercase;
-  margin-bottom: 12px;
+.stage {
+  width:min(100%,1100px);
+  text-align:center;
 }
 
 h1 {
-  margin: 0;
-  font-size: clamp(36px, 5.8vw, 66px);
-  letter-spacing: -2.5px;
-  line-height: 1.04;
-  font-weight: 900;
+  font-size:clamp(30px,4.8vw,58px);
+  font-weight:900;
+  letter-spacing:-.045em;
+  margin-bottom:22px;
 }
 
-.subtitle {
-  color: var(--muted);
-  font-size: 16px;
-  margin: 17px 0 32px;
+/* CATEGORY SELECTOR */
+
+.machine {
+  padding:12px;
+  border:1px solid var(--line);
+  background:var(--surface);
+  border-radius:20px;
 }
 
-.selector-card {
-  margin: auto;
-  max-width: 850px;
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 22px;
-  padding: 24px;
-  box-shadow: 0 8px 35px rgba(0,0,0,.035);
+.reel {
+  position:relative;
+  overflow:hidden;
+  border-radius:12px;
+  height:calc(var(--row-h)*5);
+  isolation:isolate;
+  background:#fff;
 }
 
-.card-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 19px;
-  gap: 10px;
+.track {
+  position:relative;
+  z-index:1;
+  will-change:transform;
 }
 
-.card-label {
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 900;
-  text-transform: uppercase;
-  letter-spacing: 1.1px;
+.option {
+  height:var(--row-h);
+  display:grid;
+  place-items:center;
+  padding:0 36px;
+  font-size:clamp(20px,3.5vw,44px);
+  font-weight:700;
+  letter-spacing:-.035em;
+  color:#777;
+  border-bottom:1px solid var(--line);
+  line-height:1.08;
 }
 
-.count {
-  background: var(--surface);
-  border-radius: 20px;
-  padding: 7px 12px;
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 700;
+.option.active {
+  color:var(--accent-dark);
+  font-weight:900;
 }
 
-/* SLOT MACHINE */
+/* FADE EFFECT */
 
-.slot-shell {
-  position: relative;
-  padding: 0 12px;
+.reel::after {
+  content:"";
+  position:absolute;
+  z-index:2;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(
+    to bottom,
+    #fffffff0,
+    transparent 36%,
+    transparent 64%,
+    #fffffff0
+  );
 }
 
-.reel-window {
-  position: relative;
-  height: calc(var(--item-height) * 3);
-  overflow: hidden;
-  background: #fafafa;
-  border: 1px solid #e8e8e8;
-  border-radius: 17px;
-  isolation: isolate;
+/* SELECTION WINDOW */
+
+.window {
+  position:absolute;
+  z-index:0;
+  left:10px;
+  right:10px;
+  top:40%;
+  height:20%;
+  background:#eaf3fd;
+  border:2px solid var(--accent);
+  border-radius:12px;
+  transition:background .25s,border-color .25s,box-shadow .25s;
 }
 
-.reel-track {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  will-change: transform;
+.marker {
+  position:absolute;
+  z-index:3;
+  top:50%;
+  transform:translateY(-50%);
+  width:0;
+  height:0;
+  border-block:12px solid transparent;
 }
 
-.reel-item {
-  height: var(--item-height);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 8px 12px;
-  font-size: clamp(18px, 3.3vw, 34px);
-  font-weight: 900;
-  letter-spacing: -.8px;
-  color: #a2a2a2;
-  text-align: center;
+.marker.left {
+  left:16px;
+  border-left:12px solid var(--accent);
 }
 
-.reel-item.winning {
-  color: #fff;
+.marker.right {
+  right:16px;
+  border-right:12px solid var(--accent);
 }
 
-/* The selected row stays fixed in the center */
-.selection-frame {
-  position: absolute;
-  top: var(--item-height);
-  left: 0;
-  right: 0;
-  height: var(--item-height);
-  background: var(--accent);
-  z-index: -1;
+/* WINNING CATEGORY */
+
+.machine.landed .window {
+  background:var(--accent);
+  border-color:var(--accent);
+  animation:flash .55s ease-out;
 }
 
-/* Instead of covering the winning text,
-   highlight its item with a transparent blue row. */
-.selection-overlay {
-  pointer-events: none;
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: var(--item-height);
-  height: var(--item-height);
-  border: 3px solid var(--accent);
-  border-radius: 10px;
-  z-index: 4;
+.machine.landed .option.active {
+  color:#fff;
 }
 
-/* White fade at top and bottom */
-.reel-window:before,
-.reel-window:after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: var(--item-height);
-  z-index: 3;
-  pointer-events: none;
+.machine.landed .marker.left {
+  border-left-color:#fff;
 }
 
-.reel-window:before {
-  top: 0;
-  background: linear-gradient(#fafafa 0%, rgba(250,250,250,.6) 65%, transparent);
+.machine.landed .marker.right {
+  border-right-color:#fff;
 }
 
-.reel-window:after {
-  bottom: 0;
-  background: linear-gradient(transparent, rgba(250,250,250,.6) 35%, #fafafa);
+@keyframes flash {
+  0% {
+    box-shadow:0 0 0 10px #3b7bbf46;
+  }
+  100% {
+    box-shadow:0 0 0 0 #3b7bbf00;
+  }
 }
 
-/* Center selection indicator */
-.center-indicator {
-  position: absolute;
-  top: var(--item-height);
-  left: 0;
-  right: 0;
-  height: var(--item-height);
-  background: rgba(59,123,191,.105);
-  z-index: 1;
-  pointer-events: none;
-}
-
-.pointer {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 6;
-  color: var(--accent);
-  font-size: 21px;
-}
-
-.pointer.left { left: -9px; }
-.pointer.right { right: -9px; }
-
-.reel-item.is-center {
-  color: var(--accent-dark);
-  position: relative;
-  z-index: 2;
-}
-
-/* Result display */
-
-.result {
-  margin-top: 22px;
-  min-height: 73px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 7px;
-}
-
-.result-label {
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-
-.result-name {
-  font-size: clamp(22px, 4vw, 37px);
-  font-weight: 900;
-  letter-spacing: -1px;
-  color: var(--accent);
-  overflow-wrap: anywhere;
-}
-
-.result-name.reveal {
-  animation: pop .35s ease-out;
-}
-
-@keyframes pop {
-  0% { transform: scale(.88); opacity: .3; }
-  65% { transform: scale(1.055); }
-  100% { transform: scale(1); opacity: 1; }
-}
-
-.actions {
-  margin-top: 22px;
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.spin-btn {
-  border: 0;
-  color: white;
-  background: var(--accent);
-  border-radius: 30px;
-  padding: 16px 43px;
-  font-size: 17px;
-  font-weight: 900;
-  display: inline-flex;
-  align-items: center;
-  gap: 11px;
-  transition: background .2s, transform .2s;
-}
-
-.spin-btn:hover:not(:disabled) {
-  background: var(--accent-dark);
-  transform: translateY(-2px);
-}
-
-.spin-btn:disabled {
-  cursor: not-allowed;
-  opacity: .6;
-}
-
-.secondary-btn {
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--text);
-  padding: 15px 22px;
-  border-radius: 28px;
-  font-weight: 700;
-}
-
-.secondary-btn:hover {
-  background: var(--line);
-}
+/* CONTROLS */
 
 .controls {
-  margin: 20px auto 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 22px;
-  color: var(--muted);
-  font-size: 13px;
+  display:flex;
+  justify-content:center;
+  margin-top:24px;
 }
 
-.toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  cursor: pointer;
-  user-select: none;
+.spin {
+  min-width:min(300px,100%);
+  padding:17px 32px;
+  border-radius:28px;
+  color:#fff;
+  background:var(--accent);
+  font-size:18px;
+  font-weight:900;
+  transition:background .16s,transform .16s;
 }
 
-.toggle input {
-  accent-color: var(--accent);
-  width: 16px;
-  height: 16px;
+.spin:not(:disabled):hover {
+  background:var(--accent-dark);
+  transform:translateY(-1px);
 }
 
-.history {
-  max-width: 850px;
-  margin: 30px auto 0;
-  text-align: left;
+.spin:not(:disabled):active {
+  transform:scale(.98);
 }
 
-.history-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 12px;
+.status {
+  margin-top:14px;
+  color:var(--muted);
+  font-size:14px;
+  font-weight:500;
+  min-height:20px;
 }
 
-.history h2 {
-  font-size: 18px;
-  font-weight: 900;
-  margin: 0;
+.sr-only {
+  position:absolute;
+  width:1px;
+  height:1px;
+  overflow:hidden;
+  clip-path:inset(50%);
+  white-space:nowrap;
 }
 
-.clear-btn {
-  border: 0;
-  background: none;
-  color: var(--accent);
-  font-size: 13px;
-  font-weight: 700;
+/* MOBILE */
+
+@media(max-width:550px) {
+
+  :root {
+    --row-h:clamp(52px,10vh,75px);
+  }
+
+  .brand {
+    font-size:16px;
+  }
+
+  .pill {
+    padding:10px 12px;
+    font-size:12px;
+  }
+
+  main {
+    padding:16px 12px;
+  }
+
+  .machine {
+    padding:8px;
+    border-radius:16px;
+  }
+
+  .option {
+    padding-inline:29px;
+  }
+
+  .marker {
+    border-block-width:9px;
+  }
+
+  .marker.left {
+    left:14px;
+    border-left-width:9px;
+  }
+
+  .marker.right {
+    right:14px;
+    border-right-width:9px;
+  }
 }
 
-.history-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
-}
+@media(max-height:680px) {
 
-.history-chip {
-  background: var(--surface);
-  padding: 10px 14px;
-  border-radius: 10px;
-  font-size: 13px;
-  font-weight: 700;
-}
+  :root {
+    --row-h:clamp(40px,9vh,72px);
+  }
 
-.empty {
-  color: var(--muted);
-  font-size: 13px;
-  padding: 12px 0;
-}
+  main {
+    padding-block:10px;
+  }
 
-.footer {
-  margin-top: 55px;
-  color: var(--muted);
-  font-size: 12px;
-}
+  h1 {
+    margin-bottom:12px;
+  }
 
-/* Fullscreen stage mode */
-body.stage-mode .topbar,
-body.stage-mode .history,
-body.stage-mode .footer {
-  display: none;
-}
+  .controls {
+    margin-top:14px;
+  }
 
-body.stage-mode main {
-  max-width: 1250px;
-  padding-top: 5vh;
-}
-
-body.stage-mode .selector-card {
-  max-width: 1100px;
-}
-
-body.stage-mode {
-  --item-height: 120px;
-}
-
-/* Mobile */
-@media(max-width:600px) {
-  :root { --item-height: 80px; }
-  .topbar { padding: 0 14px; }
-  .brand { font-size: 16px; }
-  .brand-domain { display: none; }
-  main { padding: 36px 12px; }
-  h1 { letter-spacing: -1.3px; }
-  .selector-card { padding: 16px 10px; }
-  .slot-shell { padding: 0 9px; }
-  .reel-item { font-size: 20px; }
-  .spin-btn { padding: 15px 30px; }
-  .subtitle { margin-bottom: 24px; }
-  body.stage-mode { --item-height: 85px; }
+  .status {
+    margin-top:9px;
+  }
 }
 
 @media(prefers-reduced-motion:reduce) {
-  .result-name.reveal { animation: none; }
+  *,*::before,*::after {
+    animation:none!important;
+    transition:none!important;
+  }
 }
+
 </style>
 </head>
 
 <body>
 
 <header class="topbar">
-  <div class="brand">
-    <div class="brand-mark">
-      <i class="fas fa-play"></i>
-    </div>
-    GuessingGames
-    <span class="brand-domain">.com</span>
-  </div>
 
-  <div class="top-right">
-    <div class="live-pill">GUESSING GAMES LIVE</div>
-    <button class="icon-button" id="fullscreenBtn"
-            aria-label="Fullscreen">
-      <i class="fas fa-expand"></i>
-    </button>
-  </div>
+  <a class="brand" href="https://guessinggames.com/"
+     aria-label="GuessingGames.com home">
+
+    <span class="brand-mark" aria-hidden="true">▶</span>
+    <span>GuessingGames</span>
+    <span class="brand-domain">.com</span>
+
+  </a>
+
+  <button class="pill" id="fullscreen" type="button">
+    Fullscreen
+  </button>
+
 </header>
 
 <main>
-  <div class="eyebrow">
-    <i class="fas fa-film"></i>
-    &nbsp; Movie & TV
-  </div>
 
-  <h1>Category Selector</h1>
+  <section class="stage">
 
-  <p class="subtitle">
-    Spin the reel to reveal your next category!
-  </p>
+    <h1>Category Selector</h1>
 
-  <section class="selector-card">
-    <div class="card-top">
-      <span class="card-label">
-        <i class="fas fa-clapperboard"></i>
-        &nbsp; Random Category
-      </span>
-      <span class="count" id="categoryCount">
-        25 Categories
-      </span>
-    </div>
+    <div class="machine" id="machine">
 
-    <div class="slot-shell">
-      <span class="pointer left">
-        <i class="fas fa-caret-right"></i>
-      </span>
+      <div class="reel" id="reel" aria-hidden="true">
 
-      <div class="reel-window">
-        <div class="center-indicator"></div>
-        <div class="reel-track" id="reelTrack"></div>
-        <div class="selection-overlay"></div>
+        <div class="window"></div>
+
+        <div class="track" id="track"></div>
+
+        <div class="marker left"></div>
+        <div class="marker right"></div>
+
       </div>
 
-      <span class="pointer right">
-        <i class="fas fa-caret-left"></i>
-      </span>
-    </div>
-
-    <div class="result" aria-live="polite">
-      <div class="result-label" id="resultLabel">
-        Ready to spin
-      </div>
-      <div class="result-name" id="resultName">
-        ???
-      </div>
-    </div>
-
-    <div class="actions">
-      <button class="spin-btn" id="spinBtn">
-        <i class="fas fa-play"></i>
-        <span id="spinText">SPIN CATEGORY</span>
-      </button>
-
-      <button class="secondary-btn" id="resetBtn">
-        <i class="fas fa-rotate-left"></i>
-        Reset
-      </button>
     </div>
 
     <div class="controls">
-      <label class="toggle">
-        <input type="checkbox" id="noRepeat" checked>
-        No repeat categories
-      </label>
 
-      <label class="toggle">
-        <input type="checkbox" id="soundEnabled" checked>
-        Sound effects
-      </label>
-    </div>
-  </section>
-
-  <section class="history">
-    <div class="history-heading">
-      <h2>Previous Selections</h2>
-      <button class="clear-btn" id="clearHistory">
-        Clear History
+      <button class="spin" id="spin" type="button">
+        Spin Category
       </button>
+
     </div>
 
-    <div class="history-list" id="historyList">
-      <span class="empty">No categories selected yet.</span>
-    </div>
+    <p class="status" id="status">
+      Press Space or click to spin
+    </p>
+
+    <p class="sr-only" id="announcement"
+       role="status" aria-live="polite"
+       aria-atomic="true"></p>
+
   </section>
 
-  <footer class="footer">
-    © 2026 GuessingGames.com • Colby Martel
-  </footer>
 </main>
 
 <script>
-/* ============================================
-   MOVIE & TV CATEGORIES
-   Edit this list to add or remove options.
-============================================ */
 
-const CATEGORIES = [
-  "Avengers",
-  "Marvel Characters",
-  "DC Superheroes",
-  "Disney Characters",
-  "Disney Princesses",
-  "Pixar Characters",
-  "Harry Potter Characters",
-  "Star Wars Characters",
-  "Star Wars Planets",
-  "Lord of the Rings Characters",
-  "Stranger Things Characters",
-  "SpongeBob Characters",
-  "Simpsons Characters",
-  "Family Guy Characters",
-  "Pokémon",
-  "Minions",
-  "DreamWorks Characters",
-  "Cartoon Villains",
-  "Horror Movie Characters",
-  "Movie Posters",
-  "Famous Movie Quotes",
-  "Netflix Shows",
-  "Sitcom Characters",
-  "Animated Movies",
-  "Oscar-Winning Movies"
+const categories = [
+  "U.S. Presidents",
+  "First Ladies",
+  "World Leaders",
+  "Historical Figures",
+  "Famous Scientists",
+  "Inventors",
+  "Billionaires",
+  "Entrepreneurs",
+  "YouTubers",
+  "TikTokers",
+  "Streamers",
+  "Actors",
+  "Actresses",
+  "Comedians",
+  "Musicians",
+  "Rappers",
+  "Pop Singers",
+  "Rock Stars",
+  "Famous Athletes",
+  "Olympic Athletes",
+  "Nobel Prize Winners",
+  "Astronauts"
 ];
 
-/* ============================================
-   SETTINGS
-============================================ */
+const $ = id => document.getElementById(id);
 
-const SPIN_DURATION = 5500;
-const REPEATS = 11;
-const START_REPEAT = 3;
-const END_REPEAT = 8;
+const machine = $("machine");
+const track = $("track");
+const reel = $("reel");
+const spin = $("spin");
+const fullscreen = $("fullscreen");
+const status = $("status");
+const announcement = $("announcement");
 
-const track = document.getElementById("reelTrack");
-const spinBtn = document.getElementById("spinBtn");
-const spinText = document.getElementById("spinText");
-const resetBtn = document.getElementById("resetBtn");
-const resultName = document.getElementById("resultName");
-const resultLabel = document.getElementById("resultLabel");
-const historyList = document.getElementById("historyList");
-const noRepeat = document.getElementById("noRepeat");
-const soundEnabled = document.getElementById("soundEnabled");
+const n = categories.length;
+const wrap = i => (i % n + n) % n;
 
-let spinning = false;
-let currentIndex = 0;
-let selected = [];
-let spinHistory = [];
-let audioContext = null;
-let finishTimer = null;
+let current = 0;
+let busy = false;
+let rows = [];
+let active = -1;
 
-/* ============================================
-   CREATE REEL
-============================================ */
+/* BUILD SCROLLING TRACK */
 
-function buildReel() {
-  track.innerHTML = "";
+function build(start, distance) {
 
   const fragment = document.createDocumentFragment();
 
-  for (let repeat = 0; repeat < REPEATS; repeat++) {
-    CATEGORIES.forEach((category, index) => {
-      const item = document.createElement("div");
-      item.className = "reel-item";
-      item.textContent = category;
-      item.dataset.index = index;
+  for (let i = -2; i <= distance + 2; i++) {
 
-      fragment.appendChild(item);
-    });
+    const row = document.createElement("div");
+
+    row.className = "option";
+    row.textContent = categories[wrap(start + i)];
+
+    fragment.appendChild(row);
+
   }
 
-  track.appendChild(fragment);
+  track.replaceChildren(fragment);
 
-  document.getElementById("categoryCount").textContent =
-    CATEGORIES.length + " Categories";
+  rows = [...track.children];
+  active = -1;
+
+  draw(0);
+
 }
 
-function getItemHeight() {
-  return track.querySelector(".reel-item")
-    .getBoundingClientRect().height;
+/* UPDATE POSITION */
+
+function draw(offset) {
+
+  const height = reel.getBoundingClientRect().height / 5;
+
+  track.style.transform =
+    "translate3d(0," + (-offset * height) + "px,0)";
+
+  const index = Math.round(offset) + 2;
+
+  if (index !== active) {
+
+    rows[active]?.classList.remove("active");
+    rows[index]?.classList.add("active");
+
+    active = index;
+
+  }
+
 }
 
-function setReelPosition(absoluteIndex, animate = false) {
-  const itemHeight = getItemHeight();
+/* CATEGORY REVEAL */
 
-  track.style.transition = animate
-    ? `transform ${SPIN_DURATION}ms cubic-bezier(.12,.72,.09,1)`
-    : "none";
+function finish(target) {
 
-  // Center the category inside the middle row.
-  const offset = itemHeight * (1 - absoluteIndex);
+  current = target;
 
-  track.style.transform = `translate3d(0,${offset}px,0)`;
+  build(current, 0);
+
+  machine.classList.add("landed");
+
+  spin.disabled = false;
+  spin.textContent = "Spin Again";
+
+  status.textContent = "Category selected!";
+
+  announcement.textContent =
+    "Selected category: " + categories[current];
+
+  busy = false;
+
 }
 
-function highlightCenter(categoryIndex) {
-  track.querySelectorAll(".is-center").forEach(item => {
-    item.classList.remove("is-center");
-  });
+/* SPIN ANIMATION */
 
-  const absoluteIndex =
-    START_REPEAT * CATEGORIES.length + categoryIndex;
+function spinCategory() {
 
-  const item = track.children[absoluteIndex];
+  if (busy) return;
 
-  if (item) item.classList.add("is-center");
-}
+  busy = true;
 
-/* ============================================
-   SOUND EFFECTS
-============================================ */
+  machine.classList.remove("landed");
 
-function tone(frequency, duration, volume = .07) {
-  if (!soundEnabled.checked) return;
+  spin.disabled = true;
+  spin.textContent = "Spinning…";
 
-  try {
-    const AudioCtx =
-      window.AudioContext || window.webkitAudioContext;
+  status.textContent = "Choosing a category…";
+  announcement.textContent = status.textContent;
 
-    if (!AudioCtx) return;
+  // Every category has an equal chance.
 
-    audioContext ||= new AudioCtx();
+  const target = Math.floor(Math.random() * n);
 
-    if (audioContext.state === "suspended") {
-      audioContext.resume();
+  const distance = n * 2 + wrap(target - current);
+
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+
+    finish(target);
+    return;
+
+  }
+
+  build(current, distance);
+
+  // Random spin duration between 4.6 and 5.25 seconds.
+
+  const duration = 9000 + Math.random() * 1000;
+  let startTime;
+
+  function animate(now) {
+
+    if (startTime === undefined) {
+      startTime = now;
     }
 
-    const oscillator = audioContext.createOscillator();
-    const gain = audioContext.createGain();
+    const t = Math.min(1, (now - startTime) / duration);
 
-    oscillator.type = "sine";
-    oscillator.frequency.value = frequency;
+    // Start quickly and progressively slow down.
 
-    gain.gain.setValueAtTime(
-      volume,
-      audioContext.currentTime
-    );
+    const progress = 1 - Math.pow(1 - t, 3);
 
-    gain.gain.exponentialRampToValueAtTime(
-      .001,
-      audioContext.currentTime + duration
-    );
+    draw(distance * progress);
 
-    oscillator.connect(gain);
-    gain.connect(audioContext.destination);
+    if (t < 1) {
 
-    oscillator.start();
-    oscillator.stop(audioContext.currentTime + duration);
-  } catch(e) {
-    // Sound is optional.
-  }
-}
+      requestAnimationFrame(animate);
 
-function winningSound() {
-  tone(523, .25);
-  setTimeout(() => tone(659, .25), 130);
-  setTimeout(() => tone(784, .42), 260);
-}
-
-/* ============================================
-   PICK WINNER
-============================================ */
-
-function chooseWinner() {
-  let available = CATEGORIES.map((_, index) => index);
-
-  if (noRepeat.checked) {
-    available = available.filter(index => {
-      return !selected.includes(index);
-    });
-  }
-
-  if (available.length === 0) return null;
-
-  const randomPosition = Math.floor(
-    Math.random() * available.length
-  );
-
-  return available[randomPosition];
-}
-
-/* ============================================
-   SPIN ANIMATION
-============================================ */
-
-function spin() {
-  if (spinning) return;
-
-  const winner = chooseWinner();
-
-  if (winner === null) {
-    resultLabel.textContent = "All categories selected";
-    resultName.textContent = "All Done!";
-    spinText.textContent = "ALL COMPLETE";
-    tone(380, .2);
-    return;
-  }
-
-  spinning = true;
-  spinBtn.disabled = true;
-  resetBtn.disabled = true;
-
-  resultLabel.textContent = "Selecting category...";
-  resultName.textContent = "SPINNING...";
-  resultName.classList.remove("reveal");
-  spinText.textContent = "SPINNING...";
-
-  track.querySelectorAll(".is-center").forEach(item => {
-    item.classList.remove("is-center");
-  });
-
-  tone(440, .15);
-
-  // Start from the previous winner.
-  const startAbsolute =
-    START_REPEAT * CATEGORIES.length + currentIndex;
-
-  // Spin through several complete cycles.
-  const endAbsolute =
-    END_REPEAT * CATEGORIES.length + winner;
-
-  setReelPosition(startAbsolute, false);
-
-  // Force browser to apply the starting position.
-  void track.offsetHeight;
-
-  requestAnimationFrame(() => {
-    requestAnimationFrame(() => {
-      setReelPosition(endAbsolute, true);
-    });
-  });
-
-  // Use one completion timer per spin.
-  clearTimeout(finishTimer);
-
-  finishTimer = setTimeout(() => {
-    finishSpin(winner);
-  }, SPIN_DURATION + 100);
-}
-
-function finishSpin(winner) {
-  currentIndex = winner;
-
-  selected.push(winner);
-  spinHistory.unshift(CATEGORIES[winner]);
-
-  // Instantly move back to the center of the
-  // repeated reel to allow unlimited future spins.
-  setReelPosition(
-    START_REPEAT * CATEGORIES.length + winner,
-    false
-  );
-
-  highlightCenter(winner);
-
-  resultLabel.textContent = "Your category is";
-  resultName.textContent = CATEGORIES[winner];
-
-  resultName.classList.remove("reveal");
-  void resultName.offsetHeight;
-  resultName.classList.add("reveal");
-
-  winningSound();
-  renderHistory();
-
-  spinning = false;
-  spinBtn.disabled = false;
-  resetBtn.disabled = false;
-
-  const allUsed =
-    noRepeat.checked &&
-    selected.length >= CATEGORIES.length;
-
-  spinText.textContent = allUsed
-    ? "ALL COMPLETE"
-    : "SPIN AGAIN";
-}
-
-/* ============================================
-   HISTORY
-============================================ */
-
-function renderHistory() {
-  historyList.innerHTML = "";
-
-  if (!spinHistory.length) {
-    historyList.innerHTML =
-      '<span class="empty">No categories selected yet.</span>';
-    return;
-  }
-
-  spinHistory.forEach((name, index) => {
-    const chip = document.createElement("span");
-    chip.className = "history-chip";
-    chip.textContent = `${spinHistory.length - index}. ${name}`;
-    historyList.appendChild(chip);
-  });
-}
-
-/* ============================================
-   RESET
-============================================ */
-
-function resetGame() {
-  if (spinning) return;
-
-  clearTimeout(finishTimer);
-  selected = [];
-  spinHistory = [];
-  currentIndex = 0;
-
-  resultLabel.textContent = "Ready to spin";
-  resultName.textContent = "???";
-  resultName.classList.remove("reveal");
-
-  spinBtn.disabled = false;
-  spinText.textContent = "SPIN CATEGORY";
-
-  setReelPosition(
-    START_REPEAT * CATEGORIES.length,
-    false
-  );
-
-  highlightCenter(0);
-  renderHistory();
-}
-
-/* ============================================
-   FULLSCREEN
-============================================ */
-
-async function toggleFullscreen() {
-  try {
-    if (!document.fullscreenElement) {
-      await document.documentElement.requestFullscreen();
     } else {
-      await document.exitFullscreen();
+
+      finish(target);
+
     }
-  } catch(e) {
-    // Fullscreen may be unavailable in some browsers.
+
   }
+
+  requestAnimationFrame(animate);
+
 }
+
+/* BUTTON AND SPACEBAR */
+
+spin.addEventListener("click", spinCategory);
+
+document.addEventListener("keydown", e => {
+
+  if (
+    e.code === "Space" &&
+    !e.repeat &&
+    !e.target.closest(
+      "button,a,input,textarea,select,[contenteditable]"
+    )
+  ) {
+
+    e.preventDefault();
+
+    spinCategory();
+
+  }
+
+});
+
+/* FULLSCREEN */
+
+if (!document.documentElement.requestFullscreen) {
+
+  fullscreen.hidden = true;
+
+}
+
+fullscreen.addEventListener("click", async () => {
+
+  try {
+
+    if (document.fullscreenElement) {
+
+      await document.exitFullscreen();
+
+    } else {
+
+      await document.documentElement.requestFullscreen();
+
+    }
+
+  } catch {
+
+    status.textContent =
+      "Fullscreen unavailable in this browser.";
+
+  }
+
+});
 
 document.addEventListener("fullscreenchange", () => {
-  document.body.classList.toggle(
-    "stage-mode",
-    Boolean(document.fullscreenElement)
-  );
 
-  const icon = document.querySelector("#fullscreenBtn i");
+  fullscreen.textContent = document.fullscreenElement
+    ? "Exit Fullscreen"
+    : "Fullscreen";
 
-  icon.className = document.fullscreenElement
-    ? "fas fa-compress"
-    : "fas fa-expand";
+  if (!busy) draw(0);
 
-  // Recenter current item after any layout change.
-  if (!spinning) {
-    setReelPosition(
-      START_REPEAT * CATEGORIES.length + currentIndex,
-      false
-    );
-  }
 });
 
-/* ============================================
-   EVENTS
-============================================ */
-
-spinBtn.addEventListener("click", spin);
-resetBtn.addEventListener("click", resetGame);
-
-document.getElementById("clearHistory")
-  .addEventListener("click", () => {
-    if (spinning) return;
-    selected = [];
-    spinHistory = [];
-    renderHistory();
-    spinText.textContent = "SPIN CATEGORY";
-  });
-
-document.getElementById("fullscreenBtn")
-  .addEventListener("click", toggleFullscreen);
-
-// Press spacebar to spin, except when interacting
-// with a button or input.
-document.addEventListener("keydown", e => {
-  const tag = document.activeElement.tagName;
-
-  if (e.code === "Space" &&
-      tag !== "BUTTON" &&
-      tag !== "INPUT") {
-    e.preventDefault();
-    spin();
-  }
-});
-
-// Update reel position on screen resize.
 window.addEventListener("resize", () => {
-  if (!spinning) {
-    setReelPosition(
-      START_REPEAT * CATEGORIES.length + currentIndex,
-      false
-    );
-  }
+
+  if (!busy) draw(0);
+
 });
 
-// If a device changes layout while spinning,
-// finish the current selection normally.
-
-// Initialize
-buildReel();
-resetGame();
+build(current, 0);
 
 </script>
+
 </body>
 </html>
