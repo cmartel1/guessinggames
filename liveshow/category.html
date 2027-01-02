@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Categories | Guessing Games Live</title>
+  <meta property="og:title" content="Guessing Games Live">
+  <meta property="og:image" content="og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    body.category-body main {
+      width: min(100%, 1280px);
+      padding: 14px 20px 16px;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .group-guess-btn,
+    .back-btn {
+      padding: 8px 16px;
+      font-size: 14px;
+    }
+
+    .category-grid {
+      flex: 0 0 auto;
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 16px;
+      width: 100%;
+    }
+
+    .category-card {
+      grid-column: span 2;
+      aspect-ratio: 6 / 3.15;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      color: #fff;
+      background: var(--accent);
+      border: 0;
+      border-radius: 28px;
+      box-shadow: 0 8px 35px rgba(0,0,0,.035);
+      padding: 12px;
+      text-align: center;
+      user-select: none;
+    }
+
+    .category-card:nth-child(4) { grid-column: 2 / span 2; }
+    .category-card:nth-child(5) { grid-column: 4 / span 2; }
+
+    .category-card:hover {
+      background: var(--accent-dark);
+    }
+
+    .category-card.used,
+    .category-card.used:hover {
+      background: #9aa0a6;
+    }
+
+    .category-card h2 {
+      margin: 0;
+      color: #fff;
+      font-size: clamp(22px, 2.4vw, 34px);
+      letter-spacing: -1px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 900px) {
+      .category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .category-card,
+      .category-card:nth-child(4),
+      .category-card:nth-child(5) { grid-column: auto; }
+    }
+  </style>
+</head>
+<body class="host-body category-body">
+  <header class="topbar">
+    <a class="brand" href="liveshow.html" aria-label="GuessingGames.com show home">
+      <span class="brand-mark">GG</span>
+      GuessingGames
+      <span class="brand-domain">.com</span>
+    </a>
+    <div class="top-right">
+      <a class="secondary-btn group-guess-btn" id="groupGuessBtn" href="host.html">Group guess</a>
+      <button class="icon-button" id="fullscreenBtn" type="button" title="Fullscreen">⛶</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="category-grid" id="categoryGrid">
+      <div class="category-card" id="categoryPerson" data-category="person" data-page="categories/person.html">
+        <h2>Person</h2>
+      </div>
+      <div class="category-card" id="categoryPlace" data-category="place" data-page="categories/place.html">
+        <h2>Place</h2>
+      </div>
+      <div class="category-card" id="categoryThing" data-category="thing" data-page="categories/thing.html">
+        <h2>Thing</h2>
+      </div>
+      <div class="category-card" id="categoryCharacter" data-category="character" data-page="categories/character.html">
+        <h2>Character</h2>
+      </div>
+      <div class="category-card" id="categoryAction" data-category="action" data-page="categories/action.html">
+        <h2>Action</h2>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const USED_KEY = "ggl-used-categories";
+    const pageReady = {};
+
+    function loadUsed() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(USED_KEY) || "[]");
+        return Array.isArray(saved) ? saved : [];
+      } catch (_error) {
+        return [];
+      }
+    }
+
+    function saveUsed(used) {
+      localStorage.setItem(USED_KEY, JSON.stringify(used));
+    }
+
+    function toggleUsed(card) {
+      const name = card.dataset.category;
+      const used = loadUsed();
+      const next = used.includes(name) ? used.filter((entry) => entry !== name) : used.concat(name);
+      saveUsed(next);
+      card.classList.toggle("used", next.includes(name));
+    }
+
+    function applyUsed() {
+      const used = loadUsed();
+      document.querySelectorAll(".category-card").forEach((card) => {
+        card.classList.toggle("used", used.includes(card.dataset.category));
+      });
+    }
+
+    async function checkPages() {
+      const cards = [...document.querySelectorAll(".category-card")];
+      await Promise.all(cards.map(async (card) => {
+        const page = card.dataset.page;
+        try {
+          const response = await fetch(page, { method: "HEAD", cache: "no-store" });
+          pageReady[page] = response.ok;
+        } catch (_error) {
+          pageReady[page] = false;
+        }
+      }));
+    }
+
+    document.querySelectorAll(".category-card").forEach((card) => {
+      card.querySelector("h2").addEventListener("click", (event) => {
+        event.stopPropagation();
+        toggleUsed(card);
+      });
+      card.addEventListener("click", () => {
+        const page = card.dataset.page;
+        if (pageReady[page]) location.href = page;
+      });
+    });
+
+    document.getElementById("fullscreenBtn").addEventListener("click", async () => {
+      try {
+        if (!document.fullscreenElement) await document.documentElement.requestFullscreen();
+        else await document.exitFullscreen();
+      } catch (_error) {}
+    });
+
+    applyUsed();
+    checkPages();
+  </script>
+</body>
+</html>

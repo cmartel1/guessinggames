@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Join Round 3 | Guessing Games Live</title>
+  <meta property="og:title" content="Guessing Games Live">
+  <meta property="og:image" content="og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="play-body" data-round="3">
+  <header class="topbar">
+    <a class="brand" href="liveshow.html" aria-label="GuessingGames.com show home">
+      <span class="brand-mark">GG</span>
+      GuessingGames
+      <span class="brand-domain">.com</span>
+    </a>
+    <div class="top-right">
+      <div class="live-pill">LIVE</div>
+    </div>
+  </header>
+
+  <main>
+    <section id="joinView">
+      <div class="eyebrow">Player</div>
+      <h1 id="joinTitle">Join Round 3: Board Games</h1>
+      <p class="subtitle" id="joinSubtitle">Pick a nickname and wait for the host to start the picture game.</p>
+      <div class="card center">
+        <form id="joinForm" class="field">
+          <label for="nickname">Nickname</label>
+          <input id="nickname" name="nickname" maxlength="16" autocomplete="nickname" required>
+          <button class="primary-btn" type="submit">Join</button>
+        </form>
+        <p class="error" id="joinError"></p>
+      </div>
+    </section>
+
+    <section id="waitView" class="hidden">
+      <div class="eyebrow">You're in</div>
+      <h1 id="waitName">Nickname</h1>
+      <p class="subtitle play-wait" id="waitMessage">Waiting for the host to start…</p>
+      <div class="card center">
+        <div class="card-label">Players joined</div>
+        <div class="player-count" id="waitCount">1</div>
+      </div>
+    </section>
+
+    <section id="answerView" class="hidden">
+      <div class="question-meta">
+        <div class="count" id="playMeta">Question 1</div>
+        <div class="timer" id="playTimer" style="font-size: 28px;">15</div>
+      </div>
+      <div class="image-crop">
+        <img id="playPersonImage" class="person-photo play-person-photo" alt="Item to guess">
+      </div>
+      <p class="photo-missing hidden" id="playPhotoMissing">Photo not uploaded yet.</p>
+      <p class="subtitle" id="playHint">Look at the picture, then tap the answer.</p>
+      <div class="result-banner hidden" id="playPoints">+0</div>
+      <div class="play-options" id="playOptions"></div>
+    </section>
+
+    <section id="resultView" class="hidden">
+      <div class="result-banner wait" id="resultBanner">Locked in</div>
+      <p class="subtitle" id="resultDetail">Waiting for the rest of the answers…</p>
+      <div class="card center">
+        <div class="card-label">Your score</div>
+        <div class="player-count" id="resultScore">0</div>
+      </div>
+    </section>
+
+    <section id="boardView" class="hidden">
+      <div class="eyebrow">Leaderboard</div>
+      <h1>Top 10</h1>
+      <p class="subtitle" id="playBoardSubtitle">See the host screen for the full board.</p>
+      <div class="card">
+        <table class="leaderboard">
+          <thead>
+            <tr><th>Rank</th><th>Player</th><th class="score">Points</th></tr>
+          </thead>
+          <tbody id="playBoardBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/image-round-config.js"></script>
+  <script src="js/live-firebase.js"></script>
+  <script src="js/image-play.js"></script>
+</body>
+</html>

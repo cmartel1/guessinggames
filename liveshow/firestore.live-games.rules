@@ -1,0 +1,21 @@
+// Add these matches to the existing Firestore rules for project guessinggames.
+// Keep the current rules for the other GuessingGames.com collections.
+//
+// Players join with a nickname only. These paths do not require a signed-in account.
+// The host screen is still password-protected in the page itself.
+
+match /liveGames/{gameId} {
+  allow read, write: if true;
+
+  match /players/{playerId} {
+    allow read, write: if true;
+  }
+
+  match /answers/{answerId} {
+    allow read, write: if true;
+  }
+
+  match /secrets/{docId} {
+    allow read, write: if true;
+  }
+}

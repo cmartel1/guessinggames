@@ -1,8 +1,7 @@
 {
   "port": 3000,
-  "questionTimeSeconds": 10,
-  "rounds": 4,
-  "questionsPerRound": 5,
+  "questionTimeSeconds": 15,
+  "questionCount": 10,
   "maxNicknameLength": 16,
   "maxPoints": 1000,
   "minCorrectPoints": 500

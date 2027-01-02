@@ -1,0 +1,979 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /* ─────────────────────────────
+       HELPERS
+    ───────────────────────────── */
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return signedIn() &&
+        (
+          request.auth.token.email == "colbyma23@gmail.com" ||
+          request.auth.token.admin == true
+        );
+    }
+
+
+    /* ─────────────────────────────
+       NAME HALL OF FAME VOTES
+    ───────────────────────────── */
+
+    match /name-hall-of-fame-votes/{roundId}/votes/{userId} {
+
+      // A voter can read their own vote.
+      // Admin can read/list all votes.
+      allow read: if
+        (
+          signedIn() &&
+          request.auth.uid == userId
+        )
+        ||
+        isAdmin();
+
+
+      // One signed-in vote per account per round.
+      allow create: if
+        signedIn() &&
+
+        request.auth.uid == userId &&
+
+        !exists(
+          /databases/$(database)/documents/name-hall-of-fame-votes/$(roundId)/votes/$(userId)
+        ) &&
+
+        request.resource.data.uid ==
+          request.auth.uid &&
+
+        request.resource.data.round == 1 &&
+
+        request.resource.data.createdAt ==
+          request.time &&
+
+        (
+          (
+            roundId == "week-1-round-1" &&
+
+            request.resource.data.week == 1 &&
+
+            request.resource.data.selected in [
+              "Frog",
+              "Gengyzkhan",
+              "J",
+              "Naruto"
+            ]
+          )
+          ||
+          (
+            roundId == "week-2-round-1" &&
+
+            request.resource.data.week == 2 &&
+
+            request.resource.data.selected in [
+              "Frog",
+              "Gengyzkhan",
+              "Naruto",
+              "Ryse"
+            ]
+          )
+          ||
+          (
+            roundId == "week-3-round-1" &&
+
+            request.resource.data.week == 3 &&
+
+            request.resource.data.selected in [
+              "Frog",
+              "Radio",
+              "Naruto",
+              "Colby"
+            ]
+          )
+          ||
+          (
+            roundId == "week-4-round-1" &&
+
+            request.resource.data.week == 4 &&
+
+            request.resource.data.selected in [
+              "Colby",
+              "Naruto",
+              "Radio",
+              "Ryse"
+            ]
+          )
+          ||
+          (
+            roundId == "week-5-round-1" &&
+
+            request.resource.data.week == 5 &&
+
+            request.resource.data.selected in [
+              "Naruto",
+              "Ryse",
+              "Savvy",
+              "Qad"
+            ]
+          )
+          ||
+          (
+            roundId == "week-6-round-1" &&
+
+            request.resource.data.week == 6 &&
+
+            request.resource.data.selected in [
+              "Ocean",
+              "Qad",
+              "Savvy",
+              "Ryse"
+            ]
+          )
+          ||
+          (
+            roundId == "week-7-round-1" &&
+
+            request.resource.data.week == 7 &&
+
+            request.resource.data.selected in [
+              "Ocean",
+              "Qad",
+              "Savvy",
+              "Fox"
+            ]
+          )
+          ||
+          (
+            roundId == "week-8-round-1" &&
+
+            request.resource.data.week == 8 &&
+
+            request.resource.data.selected in [
+              "September",
+              "Fox",
+              "Qad",
+              "Ocean"
+            ]
+          )
+          ||
+          (
+            roundId == "week-9-round-1" &&
+
+            request.resource.data.week == 9 &&
+
+            request.resource.data.selected in [
+              "River",
+              "Fox",
+              "Qad",
+              "Ocean"
+            ]
+          )
+        );
+
+      allow update: if false;
+
+      allow delete: if isAdmin();
+    }
+
+
+    /* ─────────────────────────────
+       NAME HALL OF FAME RESULTS
+    ───────────────────────────── */
+
+    match /name-hall-of-fame-results/{docId} {
+
+      // Public tally can be displayed.
+      allow read: if true;
+
+
+      // Allow client-side tally updates
+      // for supported voting rounds.
+      allow create, update: if
+        signedIn() &&
+
+        request.resource.data.round == 1 &&
+
+        (
+          (
+            docId == "week-1-round-1" &&
+
+            request.resource.data.week == 1
+          )
+          ||
+          (
+            docId == "week-2-round-1" &&
+
+            request.resource.data.week == 2
+          )
+          ||
+          (
+            docId == "week-3-round-1" &&
+
+            request.resource.data.week == 3
+          )
+          ||
+          (
+            docId == "week-4-round-1" &&
+
+            request.resource.data.week == 4
+          )
+          ||
+          (
+            docId == "week-5-round-1" &&
+
+            request.resource.data.week == 5
+          )
+          ||
+          (
+            docId == "week-6-round-1" &&
+
+            request.resource.data.week == 6
+          )
+          ||
+          (
+            docId == "week-7-round-1" &&
+
+            request.resource.data.week == 7
+          )
+          ||
+          (
+            docId == "week-8-round-1" &&
+
+            request.resource.data.week == 8
+          )
+          ||
+          (
+            docId == "week-9-round-1" &&
+
+            request.resource.data.week == 9
+          )
+        );
+
+
+      allow delete: if false;
+    }
+
+
+    /* ─────────────────────────────
+       NEXT BALLOT SUGGESTIONS
+    ───────────────────────────── */
+
+    match /next-ballot-suggestions/{suggestionId} {
+
+      allow create: if
+
+        request.resource.data.week is int &&
+
+        request.resource.data.week >= 1 &&
+
+        request.resource.data.round == 1 &&
+
+        request.resource.data.name is string &&
+
+        request.resource.data.name.size() >= 1 &&
+
+        request.resource.data.name.size() <= 28 &&
+
+        request.resource.data.reason is string &&
+
+        request.resource.data.reason.size() <= 180 &&
+
+        request.resource.data.submittedAtLocal is string &&
+
+        request.resource.data.userAgent is string &&
+
+        request.resource.data.page is string &&
+
+        request.resource.data.createdAt ==
+          request.time;
+
+
+      // Only admin can view all nominations.
+      allow read: if isAdmin();
+
+      allow update: if false;
+
+      // Admin can remove nominations.
+      allow delete: if isAdmin();
+    }
+
+
+    /* ─────────────────────────────
+       NEXT BALLOT SUGGESTION RESULTS
+    ───────────────────────────── */
+
+    match /next-ballot-suggestion-results/{docId} {
+
+      allow read: if true;
+
+      allow create, update: if
+        (
+          (
+            docId == "week-1-round-1" &&
+
+            request.resource.data.week == 1 &&
+
+            request.resource.data.round == 1
+          )
+          ||
+          (
+            docId == "week-2-round-1" &&
+
+            request.resource.data.week == 2 &&
+
+            request.resource.data.round == 1
+          )
+          ||
+          (
+            docId == "week-3-round-1" &&
+
+            request.resource.data.week == 3 &&
+
+            request.resource.data.round == 1
+          )
+          ||
+          (
+            docId == "week-4-round-1" &&
+
+            request.resource.data.week == 4 &&
+
+            request.resource.data.round == 1
+          )
+          ||
+          (
+            docId == "week-5-round-1" &&
+
+            request.resource.data.week == 5 &&
+
+            request.resource.data.round == 1
+          )
+          ||
+          (
+            docId == "week-6-round-1" &&
+
+            request.resource.data.week == 6 &&
+
+            request.resource.data.round == 1
+          )
+          ||
+          (
+            docId == "week-7-round-1" &&
+
+            request.resource.data.week == 7 &&
+
+            request.resource.data.round == 1
+          )
+          ||
+          (
+            docId == "week-8-round-1" &&
+
+            request.resource.data.week == 8 &&
+
+            request.resource.data.round == 1
+          )
+          ||
+          (
+            docId == "week-9-round-1" &&
+
+            request.resource.data.week == 9 &&
+
+            request.resource.data.round == 1
+          )
+        );
+
+
+      allow delete: if false;
+    }
+
+
+    /* ─────────────────────────────
+       BOOKING INQUIRIES
+    ───────────────────────────── */
+
+    match /booking-inquiries/{docId} {
+
+      allow create: if
+
+        request.resource.data.keys().hasOnly([
+          "name",
+          "email",
+          "phone",
+          "organization",
+          "eventDate",
+          "location",
+          "packageInterest",
+          "audienceSize",
+          "budget",
+          "eventType",
+          "message",
+          "sourcePage",
+          "submittedAtLocal",
+          "userAgent",
+          "createdAt",
+          "status",
+          "uid",
+          "authDisplayName",
+          "authEmail"
+        ]) &&
+
+
+        request.resource.data.name is string &&
+
+        request.resource.data.name.size() >= 1 &&
+
+        request.resource.data.name.size() <= 80 &&
+
+
+        request.resource.data.email is string &&
+
+        request.resource.data.email.size() >= 5 &&
+
+        request.resource.data.email.size() <= 120 &&
+
+
+        request.resource.data.phone is string &&
+
+        request.resource.data.phone.size() <= 40 &&
+
+
+        request.resource.data.organization is string &&
+
+        request.resource.data.organization.size() >= 1 &&
+
+        request.resource.data.organization.size() <= 120 &&
+
+
+        request.resource.data.eventDate is string &&
+
+        request.resource.data.eventDate.size() <= 40 &&
+
+
+        request.resource.data.location is string &&
+
+        request.resource.data.location.size() >= 1 &&
+
+        request.resource.data.location.size() <= 120 &&
+
+
+        request.resource.data.packageInterest is string &&
+
+        request.resource.data.packageInterest.size() <= 40 &&
+
+
+        request.resource.data.audienceSize is string &&
+
+        request.resource.data.audienceSize.size() <= 20 &&
+
+
+        request.resource.data.budget is string &&
+
+        request.resource.data.budget.size() <= 40 &&
+
+
+        request.resource.data.eventType is string &&
+
+        request.resource.data.eventType.size() <= 80 &&
+
+
+        request.resource.data.message is string &&
+
+        request.resource.data.message.size() >= 1 &&
+
+        request.resource.data.message.size() <= 1200 &&
+
+
+        request.resource.data.sourcePage is string &&
+
+        request.resource.data.submittedAtLocal is string &&
+
+        request.resource.data.userAgent is string &&
+
+
+        request.resource.data.status == "new" &&
+
+
+        request.resource.data.uid is string &&
+
+        request.resource.data.authDisplayName is string &&
+
+        request.resource.data.authEmail is string &&
+
+
+        request.resource.data.createdAt ==
+          request.time;
+
+
+      // Admin can review booking requests.
+      allow read: if isAdmin();
+
+      allow update, delete: if false;
+    }
+
+
+    /* ─────────────────────────────
+       CONTACT SUBMISSIONS
+    ───────────────────────────── */
+
+    match /contact-submissions/{docId} {
+
+      allow create: if true;
+
+      allow read: if isAdmin();
+
+      allow update, delete: if false;
+    }
+
+
+    /* ─────────────────────────────
+       EMAIL MARKETING CONSENT
+    ───────────────────────────── */
+
+    match /email-marketing-consents/{userId} {
+
+      allow create: if
+
+        signedIn() &&
+
+        request.auth.uid == userId &&
+
+
+        request.resource.data.keys().hasAll([
+          "uid",
+          "email",
+          "displayName",
+          "marketingConsent",
+          "consentSource",
+          "consentVersion",
+          "createdAt",
+          "updatedAt"
+        ]) &&
+
+
+        request.resource.data.keys().hasOnly([
+          "uid",
+          "email",
+          "displayName",
+          "marketingConsent",
+          "consentSource",
+          "consentVersion",
+          "consentedAt",
+          "createdAt",
+          "updatedAt"
+        ]) &&
+
+
+        request.resource.data.uid ==
+          request.auth.uid &&
+
+
+        request.resource.data.email ==
+          request.auth.token.email &&
+
+
+        request.resource.data.displayName
+          is string &&
+
+        request.resource.data.displayName.size()
+          <= 80 &&
+
+
+        request.resource.data.marketingConsent
+          is bool &&
+
+
+        request.resource.data.consentSource
+          is string &&
+
+
+        request.resource.data.consentVersion
+          is string &&
+
+
+        request.resource.data.createdAt ==
+          request.time &&
+
+
+        request.resource.data.updatedAt ==
+          request.time;
+
+
+      allow update: if
+
+        signedIn() &&
+
+        request.auth.uid == userId &&
+
+
+        request.resource.data.keys().hasOnly([
+          "uid",
+          "email",
+          "displayName",
+          "marketingConsent",
+          "consentSource",
+          "consentVersion",
+          "consentedAt",
+          "createdAt",
+          "updatedAt"
+        ]) &&
+
+
+        request.resource.data.uid ==
+          request.auth.uid &&
+
+
+        request.resource.data.email ==
+          request.auth.token.email &&
+
+
+        request.resource.data.uid ==
+          resource.data.uid &&
+
+
+        request.resource.data.createdAt ==
+          resource.data.createdAt &&
+
+
+        request.resource.data.displayName
+          is string &&
+
+        request.resource.data.displayName.size()
+          <= 80 &&
+
+
+        request.resource.data.marketingConsent
+          is bool &&
+
+
+        request.resource.data.consentSource
+          is string &&
+
+
+        request.resource.data.consentVersion
+          is string &&
+
+
+        request.resource.data.updatedAt ==
+          request.time;
+
+
+      allow get: if
+        (
+          signedIn() &&
+          request.auth.uid == userId
+        )
+        ||
+        isAdmin();
+
+
+      allow list: if isAdmin();
+
+
+      allow delete: if
+        (
+          signedIn() &&
+          request.auth.uid == userId
+        )
+        ||
+        isAdmin();
+    }
+
+
+    /* ─────────────────────────────
+       LEADERBOARDS
+    ───────────────────────────── */
+
+    match /leaderboards/{game}/scores/{userId} {
+
+      // Anyone can read the community leaderboard.
+      allow read: if
+        game in ["capital", "flags"];
+
+
+      // Signed-in users can create only their own score document.
+      allow create: if
+        request.auth != null &&
+
+        request.auth.uid == userId &&
+
+        game in ["capital", "flags"] &&
+
+        request.resource.data.keys().hasOnly([
+          "uid",
+          "displayName",
+          "photoURL",
+          "score",
+          "updatedAt"
+        ]) &&
+
+        request.resource.data.uid ==
+          request.auth.uid &&
+
+        request.resource.data.displayName is string &&
+
+        request.resource.data.displayName.size() <= 80 &&
+
+        request.resource.data.photoURL is string &&
+
+        request.resource.data.photoURL.size() <= 500 &&
+
+        request.resource.data.score is int &&
+
+        request.resource.data.score >= 0 &&
+
+        request.resource.data.updatedAt ==
+          request.time;
+
+
+      // Users may only improve their own high score.
+      allow update: if
+        request.auth != null &&
+
+        request.auth.uid == userId &&
+
+        game in ["capital", "flags"] &&
+
+        request.resource.data.keys().hasOnly([
+          "uid",
+          "displayName",
+          "photoURL",
+          "score",
+          "updatedAt"
+        ]) &&
+
+        request.resource.data.uid ==
+          request.auth.uid &&
+
+        request.resource.data.uid ==
+          resource.data.uid &&
+
+        request.resource.data.score is int &&
+
+        request.resource.data.score >
+          resource.data.score &&
+
+        request.resource.data.updatedAt ==
+          request.time;
+
+
+      allow delete: if false;
+    }
+
+
+
+    /* ─────────────────────────────
+       LIVE GUESSING GAME
+       host.html and play.html use liveGames/current
+       with subcollections players, answers, and secrets.
+       Those pages do not sign in, so these paths cannot
+       require request.auth. Writes stay limited to the
+       current game document, known fields, and the
+       operations the pages actually perform.
+    ───────────────────────────── */
+
+    function isCurrentLiveGame(gameId) {
+      return gameId == "current";
+    }
+
+    function validLivePhase(phase) {
+      return phase in ["lobby", "question", "reveal", "leaderboard", "finished"];
+    }
+
+    function validLiveQuestion(question) {
+      return question == null ||
+        (
+          question is map &&
+          question.keys().hasOnly(["category", "text", "options", "answer", "name"]) &&
+          question.category is string &&
+          question.text is string &&
+          question.options is list &&
+          question.options.size() == 4 &&
+          (
+            !("name" in question) ||
+            question.name == null ||
+            question.name is string
+          ) &&
+          (
+            question.answer == null ||
+            (
+              question.answer is int &&
+              question.answer >= 0 &&
+              question.answer <= 3
+            )
+          )
+        );
+    }
+
+    function validLiveReveal(reveal) {
+      return reveal == null ||
+        (
+          reveal is map &&
+          reveal.keys().hasOnly(["answer", "correctText", "tallies", "answered"]) &&
+          reveal.answer is int &&
+          reveal.answer >= 0 &&
+          reveal.answer <= 3 &&
+          reveal.correctText is string &&
+          reveal.tallies is list &&
+          reveal.tallies.size() == 4 &&
+          reveal.answered is int &&
+          reveal.answered >= 0
+        );
+    }
+
+    function validLiveGameDoc() {
+      return request.resource.data.keys().hasOnly([
+          "phase",
+          "round",
+          "questionInRound",
+          "questionIndex",
+          "questionNumber",
+          "question",
+          "reveal",
+          "startedAtMs",
+          "endsAtMs",
+          "updatedAtMs"
+        ]) &&
+        validLivePhase(request.resource.data.phase) &&
+        request.resource.data.round is int &&
+        request.resource.data.questionInRound is int &&
+        request.resource.data.questionIndex is int &&
+        request.resource.data.questionNumber is int &&
+        validLiveQuestion(request.resource.data.question) &&
+        validLiveReveal(request.resource.data.reveal) &&
+        request.resource.data.startedAtMs is int &&
+        request.resource.data.endsAtMs is int &&
+        request.resource.data.updatedAtMs is int;
+    }
+
+    function validLivePlayerDoc() {
+      return request.resource.data.keys().hasOnly([
+          "nickname",
+          "token",
+          "score",
+          "connected",
+          "lastPoints",
+          "lastCorrect",
+          "joinedAtMs"
+        ]) &&
+        request.resource.data.nickname is string &&
+        request.resource.data.nickname.size() >= 1 &&
+        request.resource.data.nickname.size() <= 16 &&
+        request.resource.data.token is string &&
+        request.resource.data.token.size() >= 8 &&
+        request.resource.data.score is int &&
+        request.resource.data.score >= 0 &&
+        request.resource.data.connected is bool &&
+        request.resource.data.lastPoints is int &&
+        request.resource.data.lastPoints >= 0 &&
+        request.resource.data.lastPoints <= 1000 &&
+        (
+          request.resource.data.lastCorrect == null ||
+          request.resource.data.lastCorrect is bool
+        ) &&
+        request.resource.data.joinedAtMs is int;
+    }
+
+    function validLiveAnswerDoc(answerId) {
+      return request.resource.data.keys().hasOnly([
+          "playerId",
+          "questionIndex",
+          "choice",
+          "answeredAtMs",
+          "elapsedMs"
+        ]) &&
+        request.resource.data.playerId is string &&
+        request.resource.data.questionIndex is int &&
+        request.resource.data.questionIndex >= 0 &&
+        request.resource.data.choice is int &&
+        request.resource.data.choice >= 0 &&
+        request.resource.data.choice <= 3 &&
+        request.resource.data.answeredAtMs is int &&
+        request.resource.data.elapsedMs is int &&
+        request.resource.data.elapsedMs >= 0 &&
+        answerId == string(request.resource.data.questionIndex) + "_" + request.resource.data.playerId &&
+        exists(/databases/$(database)/documents/liveGames/current/players/$(request.resource.data.playerId)) &&
+        get(/databases/$(database)/documents/liveGames/current).data.phase == "question";
+    }
+
+    function validLiveSecretsDoc() {
+      return request.resource.data.keys().hasOnly(["questions"]) &&
+        request.resource.data.questions is list &&
+        request.resource.data.questions.size() == 10;
+    }
+
+    match /liveGames/{gameId} {
+      allow read: if isCurrentLiveGame(gameId);
+
+      allow create, update: if
+        isCurrentLiveGame(gameId) &&
+        validLiveGameDoc();
+
+      allow delete: if false;
+
+      match /players/{playerId} {
+        allow read: if isCurrentLiveGame(gameId);
+
+        allow create: if
+          isCurrentLiveGame(gameId) &&
+          validLivePlayerDoc() &&
+          request.resource.data.score == 0 &&
+          request.resource.data.connected == true &&
+          request.resource.data.lastPoints == 0 &&
+          request.resource.data.lastCorrect == null;
+
+        allow update: if
+          isCurrentLiveGame(gameId) &&
+          validLivePlayerDoc() &&
+          request.resource.data.nickname == resource.data.nickname &&
+          request.resource.data.token == resource.data.token &&
+          request.resource.data.joinedAtMs == resource.data.joinedAtMs &&
+          request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(["score", "lastPoints", "lastCorrect", "connected"]);
+
+        allow delete: if isCurrentLiveGame(gameId);
+      }
+
+      match /answers/{answerId} {
+        allow read: if isCurrentLiveGame(gameId);
+
+        allow create: if
+          isCurrentLiveGame(gameId) &&
+          validLiveAnswerDoc(answerId);
+
+        allow update: if false;
+
+        allow delete: if isCurrentLiveGame(gameId);
+      }
+
+      match /secrets/{docId} {
+        // Host reads this document in the browser to score answers.
+        // There is no signed-in host account, so get cannot require auth.
+        allow get: if isCurrentLiveGame(gameId) && docId == "questions";
+
+        allow list: if false;
+
+        allow create, update: if
+          isCurrentLiveGame(gameId) &&
+          docId == "questions" &&
+          validLiveSecretsDoc();
+
+        allow delete: if isCurrentLiveGame(gameId) && docId == "questions";
+      }
+    }
+
+
+    /* ─────────────────────────────
+       BLOCK EVERYTHING ELSE
+    ───────────────────────────── */
+
+    match /{document=**} {
+
+      allow read, write: if false;
+
+    }
+
+  }
+}

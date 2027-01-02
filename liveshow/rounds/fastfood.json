@@ -1,0 +1,62 @@
+[
+  {
+    "name": "McDonald's",
+    "image": "../logos/mcdonalds.png",
+    "options": ["McDonald's", "Burger King", "Wendy's", "Sonic"],
+    "answer": 0
+  },
+  {
+    "name": "Burger King",
+    "image": "../logos/burgerking.png",
+    "options": ["Burger King", "McDonald's", "Wendy's", "Five Guys"],
+    "answer": 0
+  },
+  {
+    "name": "Chick-fil-A",
+    "image": "../logos/chickfila.png",
+    "options": ["Chick-fil-A", "Popeyes", "KFC", "Raising Cane's"],
+    "answer": 0
+  },
+  {
+    "name": "Subway",
+    "image": "../logos/subway.png",
+    "options": ["Subway", "Jersey Mike's", "Firehouse Subs", "Quiznos"],
+    "answer": 0
+  },
+  {
+    "name": "Dunkin'",
+    "image": "../logos/dunkin.png",
+    "options": ["Dunkin'", "Starbucks", "Krispy Kreme", "Tim Hortons"],
+    "answer": 0
+  },
+  {
+    "name": "Chipotle",
+    "image": "../logos/chipotle.png",
+    "options": ["Chipotle", "Qdoba", "Moe's", "Taco Bell"],
+    "answer": 0
+  },
+  {
+    "name": "Starbucks",
+    "image": "../logos/starbucks.png",
+    "options": ["Starbucks", "Dunkin'", "Peet's", "Dutch Bros"],
+    "answer": 0
+  },
+  {
+    "name": "Wendy's",
+    "image": "",
+    "options": ["Wendy's", "Burger King", "McDonald's", "Arby's"],
+    "answer": 0
+  },
+  {
+    "name": "Taco Bell",
+    "image": "",
+    "options": ["Taco Bell", "Chipotle", "Del Taco", "Taco John's"],
+    "answer": 0
+  },
+  {
+    "name": "KFC",
+    "image": "",
+    "options": ["KFC", "Popeyes", "Chick-fil-A", "Church's"],
+    "answer": 0
+  }
+]

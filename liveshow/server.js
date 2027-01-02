@@ -11,6 +11,7 @@ const { Server } = require("socket.io");
 const { Game } = require("./lib/game");
 
 const ROOT = __dirname;
+const SITE_ROOT = path.join(ROOT, "..");
 const config = JSON.parse(fs.readFileSync(path.join(ROOT, "config.json"), "utf8"));
 const questions = JSON.parse(fs.readFileSync(path.join(ROOT, "questions.json"), "utf8"));
 
@@ -50,8 +51,19 @@ function noStore(_req, res, next) {
 
 app.use("/css", noStore, express.static(path.join(ROOT, "css")));
 app.use("/js", noStore, express.static(path.join(ROOT, "js")));
-app.get("/og.jpg", (_req, res) => {
+app.use("/liveshow/css", noStore, express.static(path.join(ROOT, "css")));
+app.use("/liveshow/js", noStore, express.static(path.join(ROOT, "js")));
+app.use("/liveshow/categories", noStore, express.static(path.join(ROOT, "categories")));
+app.use("/images", express.static(path.join(SITE_ROOT, "images"), { maxAge: "1d" }));
+app.use("/liveshow/images", express.static(path.join(SITE_ROOT, "images"), { maxAge: "1d" }));
+app.use("/logos", express.static(path.join(SITE_ROOT, "logos"), { maxAge: "1d" }));
+app.use("/liveshow/logos", express.static(path.join(SITE_ROOT, "logos"), { maxAge: "1d" }));
+app.use("/liveshow/rounds", noStore, express.static(path.join(ROOT, "rounds")));
+app.get(["/og.jpg", "/liveshow/og.jpg"], (_req, res) => {
   res.sendFile(path.join(ROOT, "og.jpg"));
+});
+app.get(["/questions.json", "/liveshow/questions.json"], noStore, (_req, res) => {
+  res.sendFile(path.join(ROOT, "questions.json"));
 });
 
 function isIPv4(net) {
@@ -87,9 +99,21 @@ function isLoopbackHost(hostname) {
 function isSafeJoinUrl(value) {
   try {
     const url = new URL(String(value || ""));
+    const allowed = new Set([
+      "/play",
+      "/play.html",
+      "/liveshow/play",
+      "/liveshow/play.html",
+      "/liveshow/round2-play",
+      "/liveshow/round2-play.html",
+      "/liveshow/round3-play",
+      "/liveshow/round3-play.html",
+      "/liveshow/round4-play",
+      "/liveshow/round4-play.html",
+    ]);
     return (
       (url.protocol === "http:" || url.protocol === "https:") &&
-      (url.pathname === "/play" || url.pathname === "/play.html") &&
+      allowed.has(url.pathname) &&
       !isLoopbackHost(url.hostname) &&
       !url.username &&
       !url.password
@@ -118,7 +142,11 @@ function publicBaseUrl(req) {
 function joinUrl(req) {
   const requested = req.query && req.query.u;
   if (isSafeJoinUrl(requested)) return String(requested);
-  return `${publicBaseUrl(req)}/play.html`;
+  const round = Number(req.query && req.query.round);
+  if (round === 2 || round === 3 || round === 4) {
+    return `${publicBaseUrl(req)}/liveshow/round${round}-play.html`;
+  }
+  return `${publicBaseUrl(req)}/liveshow/play.html`;
 }
 
 app.get("/api/info", (req, res) => {
@@ -145,20 +173,53 @@ app.get("/api/qr", async (req, res) => {
   }
 });
 
-app.get(["/", "/livegame.html"], (_req, res) => {
-  res.setHeader("Cache-Control", "no-store");
-  res.sendFile(path.join(ROOT, "livegame.html"));
-});
+function sendShowFile(filePath) {
+  return (_req, res) => {
+    res.setHeader("Cache-Control", "no-store");
+    res.sendFile(filePath);
+  };
+}
 
-app.get(["/host", "/host.html"], (_req, res) => {
-  res.setHeader("Cache-Control", "no-store");
-  res.sendFile(path.join(ROOT, "host.html"));
-});
+function redirectTo(target) {
+  return (_req, res) => {
+    res.setHeader("Cache-Control", "no-store");
+    res.redirect(302, target);
+  };
+}
 
-app.get(["/play", "/play.html"], (_req, res) => {
-  res.setHeader("Cache-Control", "no-store");
-  res.sendFile(path.join(ROOT, "play.html"));
-});
+app.get(["/", "/livegame.html", "/liveshow", "/liveshow.html", "/liveshow/", "/liveshow/livegame.html", "/liveshow/liveshow.html"], sendShowFile(path.join(ROOT, "liveshow.html")));
+
+app.get(["/host", "/host.html"], redirectTo("/liveshow/host.html"));
+app.get(["/play", "/play.html"], redirectTo("/liveshow/play.html"));
+app.get(["/category", "/category.html", "/categories.html"], redirectTo("/liveshow/category.html"));
+app.get(["/person", "/person.html"], redirectTo("/liveshow/categories/person.html"));
+app.get(["/place", "/place.html"], redirectTo("/liveshow/categories/place.html"));
+app.get(["/thing", "/thing.html"], redirectTo("/liveshow/categories/thing.html"));
+app.get(["/character", "/character.html"], redirectTo("/liveshow/categories/character.html"));
+app.get(["/action", "/action.html"], redirectTo("/liveshow/categories/action.html"));
+
+app.get(["/liveshow/host", "/liveshow/host.html"], sendShowFile(path.join(ROOT, "host.html")));
+app.get(["/liveshow/play", "/liveshow/play.html"], sendShowFile(path.join(ROOT, "play.html")));
+app.get(["/liveshow/category", "/liveshow/category.html", "/liveshow/categories.html"], sendShowFile(path.join(ROOT, "category.html")));
+app.get(["/liveshow/round2", "/liveshow/round2.html"], sendShowFile(path.join(ROOT, "round2.html")));
+app.get(["/liveshow/round3", "/liveshow/round3.html"], sendShowFile(path.join(ROOT, "round3.html")));
+app.get(["/liveshow/round4", "/liveshow/round4.html"], sendShowFile(path.join(ROOT, "round4.html")));
+app.get(["/liveshow/superheroes", "/liveshow/superheroes.html"], sendShowFile(path.join(ROOT, "superheroes.html")));
+app.get(["/liveshow/boardgames", "/liveshow/boardgames.html"], sendShowFile(path.join(ROOT, "boardgames.html")));
+app.get(["/liveshow/fastfood", "/liveshow/fastfood.html"], sendShowFile(path.join(ROOT, "fastfood.html")));
+app.get(["/liveshow/round2-play", "/liveshow/round2-play.html"], sendShowFile(path.join(ROOT, "round2-play.html")));
+app.get(["/liveshow/round3-play", "/liveshow/round3-play.html"], sendShowFile(path.join(ROOT, "round3-play.html")));
+app.get(["/liveshow/round4-play", "/liveshow/round4-play.html"], sendShowFile(path.join(ROOT, "round4-play.html")));
+app.get(["/categoryselector", "/categoryselector.html"], redirectTo("/liveshow/categoryselector.html"));
+app.get(["/liveshow/categoryselector", "/liveshow/categoryselector.html"], sendShowFile(path.join(ROOT, "categoryselector.html")));
+app.get(["/liveshow/categories/person", "/liveshow/categories/person.html"], sendShowFile(path.join(ROOT, "categories", "person.html")));
+app.get(["/liveshow/categories/place", "/liveshow/categories/place.html"], sendShowFile(path.join(ROOT, "categories", "place.html")));
+app.get(["/liveshow/categories/thing", "/liveshow/categories/thing.html"], sendShowFile(path.join(ROOT, "categories", "thing.html")));
+app.get(["/liveshow/categories/character", "/liveshow/categories/character.html"], sendShowFile(path.join(ROOT, "categories", "character.html")));
+app.get(["/liveshow/categories/action", "/liveshow/categories/action.html"], sendShowFile(path.join(ROOT, "categories", "action.html")));
+app.get(["/liveshow/categories/superheroes", "/liveshow/categories/superheroes.html"], sendShowFile(path.join(ROOT, "categories", "superheroes.html")));
+app.get(["/liveshow/categories/boardgames", "/liveshow/categories/boardgames.html"], sendShowFile(path.join(ROOT, "categories", "boardgames.html")));
+app.get(["/liveshow/categories/fastfood", "/liveshow/categories/fastfood.html"], sendShowFile(path.join(ROOT, "categories", "fastfood.html")));
 
 function isHost(socket) {
   return socket.data.role === "host" && hostTokens.has(socket.data.hostToken);
@@ -238,6 +299,20 @@ io.on("connection", (socket) => {
       scheduleReveal();
       broadcast();
     }
+    if (typeof cb === "function") cb(result);
+  });
+
+  socket.on("host:show-correct", (_payload, cb) => {
+    if (!isHost(socket)) return;
+    const result = game.showCorrectAnswer();
+    if (result.ok) broadcast();
+    if (typeof cb === "function") cb(result);
+  });
+
+  socket.on("host:leaderboard", (_payload, cb) => {
+    if (!isHost(socket)) return;
+    const result = game.showLeaderboard();
+    if (result.ok) broadcast();
     if (typeof cb === "function") cb(result);
   });
 
@@ -327,7 +402,8 @@ io.on("connection", (socket) => {
 server.listen(PORT, "0.0.0.0", () => {
   const lan = lanIPv4();
   console.log(`Guessing Games Live running`);
-  console.log(`Host screen:  http://localhost:${PORT}/host.html`);
-  console.log(`Player join:  http://localhost:${PORT}/play.html`);
-  console.log(`Phone join:   http://${lan}:${PORT}/play.html`);
+  console.log(`Show home:    http://localhost:${PORT}/liveshow/liveshow.html`);
+  console.log(`Host screen:  http://localhost:${PORT}/liveshow/host.html`);
+  console.log(`Player join:  http://localhost:${PORT}/liveshow/play.html`);
+  console.log(`Phone join:   http://${lan}:${PORT}/liveshow/play.html`);
 });

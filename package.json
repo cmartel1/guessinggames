@@ -2,10 +2,10 @@
   "name": "guessing-games-live",
   "version": "1.0.0",
   "description": "Kahoot-style live guessing game for Guessing Games Live",
-  "main": "server.js",
+  "main": "liveshow/server.js",
   "scripts": {
-    "start": "node start-live.js",
-    "test": "node --test test/scoring.test.js"
+    "start": "node liveshow/start-live.js",
+    "test": "node --test liveshow/test/scoring.test.js"
   },
   "engines": {
     "node": ">=18"

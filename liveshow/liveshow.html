@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live Show | Guessing Games</title>
+  <meta property="og:title" content="Guessing Games Live">
+  <meta property="og:image" content="og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    body.liveshow-body {
+      background:
+        radial-gradient(circle at top left, rgba(59, 123, 191, .16), transparent 34%),
+        radial-gradient(circle at top right, rgba(45, 95, 143, .1), transparent 28%),
+        linear-gradient(180deg, #f4f8fc 0%, #fff 46%);
+    }
+
+    body.liveshow-body main {
+      width: min(100%, 1120px);
+      padding: 42px 22px 64px;
+    }
+
+    body.liveshow-body h1 {
+      font-size: clamp(40px, 6.4vw, 72px);
+      margin-bottom: 48px;
+    }
+
+    .show-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .show-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 140px;
+      padding: 28px 26px;
+      border-radius: 28px;
+      text-decoration: none;
+      color: #fff;
+      background: linear-gradient(160deg, #3b7bbf 0%, #2d5f8f 100%);
+      border: 0;
+      box-shadow: 0 16px 40px rgba(45, 95, 143, .28);
+      text-align: center;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+
+    .show-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 46px rgba(45, 95, 143, .36);
+    }
+
+    .show-card h2 {
+      margin: 0;
+      font-size: clamp(26px, 2.6vw, 34px);
+      letter-spacing: -1.2px;
+      line-height: 1.1;
+    }
+
+    @media (max-width: 900px) {
+      .show-grid { grid-template-columns: 1fr; }
+      .show-card { min-height: 0; }
+    }
+  </style>
+</head>
+<body class="liveshow-body">
+  <header class="topbar">
+    <a class="brand" href="liveshow.html" aria-label="GuessingGames.com show home">
+      <span class="brand-mark">GG</span>
+      GuessingGames
+      <span class="brand-domain">.com</span>
+    </a>
+    <div class="top-right">
+      <div class="live-pill">GUESSING GAMES LIVE</div>
+    </div>
+  </header>
+
+  <main>
+    <h1>Guessing Games Live</h1>
+
+    <div class="show-grid">
+      <a class="show-card" id="hostGroupGuessBtn" href="host.html">
+        <h2>Intro Game</h2>
+      </a>
+      <a class="show-card" id="mainCategoriesBtn" href="category.html">
+        <h2>Main Categories</h2>
+      </a>
+      <a class="show-card" id="categorySelectorBtn" href="categoryselector.html">
+        <h2>Category Selector</h2>
+      </a>
+    </div>
+
+    <p class="footer">© 2026 GuessingGames.com • Colby Martel</p>
+  </main>
+</body>
+</html>

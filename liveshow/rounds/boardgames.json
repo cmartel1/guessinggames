@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Monopoly",
+    "image": "",
+    "options": ["Monopoly", "Life", "Clue", "Risk"],
+    "answer": 0
+  },
+  {
+    "name": "Chess",
+    "image": "",
+    "options": ["Checkers", "Chess", "Go", "Backgammon"],
+    "answer": 1
+  },
+  {
+    "name": "Scrabble",
+    "image": "",
+    "options": ["Boggle", "Scrabble", "Scattergories", "Bananagrams"],
+    "answer": 1
+  },
+  {
+    "name": "Uno",
+    "image": "",
+    "options": ["Uno", "Skip-Bo", "Phase 10", "Crazy Eights"],
+    "answer": 0
+  },
+  {
+    "name": "Connect Four",
+    "image": "",
+    "options": ["Connect Four", "Battleship", "Guess Who", "Operation"],
+    "answer": 0
+  },
+  {
+    "name": "Jenga",
+    "image": "",
+    "options": ["Jenga", "KerPlunk", "Don't Break the Ice", "Trouble"],
+    "answer": 0
+  },
+  {
+    "name": "Clue",
+    "image": "",
+    "options": ["Clue", "Mastermind", "Stratego", "Sorry"],
+    "answer": 0
+  },
+  {
+    "name": "Battleship",
+    "image": "",
+    "options": ["Battleship", "Risk", "Stratego", "Axis & Allies"],
+    "answer": 0
+  },
+  {
+    "name": "Catan",
+    "image": "",
+    "options": ["Catan", "Ticket to Ride", "Carcassonne", "Pandemic"],
+    "answer": 0
+  },
+  {
+    "name": "Risk",
+    "image": "",
+    "options": ["Risk", "Diplomacy", "Catan", "Monopoly"],
+    "answer": 0
+  }
+]

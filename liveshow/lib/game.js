@@ -3,15 +3,6 @@
 const crypto = require("crypto");
 const { scoreAnswer, rankPlayers } = require("./scoring");
 
-function shuffle(items) {
-  const copy = [...items];
-  for (let i = copy.length - 1; i > 0; i -= 1) {
-    const j = crypto.randomInt(i + 1);
-    [copy[i], copy[j]] = [copy[j], copy[i]];
-  }
-  return copy;
-}
-
 function sanitizeNickname(raw, maxLength) {
   return String(raw || "")
     .replace(/\s+/g, " ")
@@ -20,13 +11,14 @@ function sanitizeNickname(raw, maxLength) {
 }
 
 function prepareQuestion(entry) {
-  const indexed = entry.options.map((text, index) => ({ text, index }));
-  const shuffled = shuffle(indexed);
-  const answer = shuffled.findIndex((option) => option.index === entry.answer);
+  const options = [...entry.options];
+  const answer = options.findIndex((option) => option === entry.name);
   return {
-    category: entry.category,
-    question: entry.question,
-    options: shuffled.map((option) => option.text),
+    name: entry.name,
+    image: entry.image || "",
+    category: "Who is this?",
+    question: "Who is this?",
+    options,
     answer,
   };
 }
@@ -49,10 +41,11 @@ class Game {
     this.questionEndsAt = 0;
     this.timer = null;
     this.lastReveal = null;
+    this.answerLit = false;
   }
 
   get totalQuestions() {
-    return this.config.rounds * this.config.questionsPerRound;
+    return this.config.questionCount || 10;
   }
 
   get limitMs() {
@@ -81,12 +74,12 @@ class Game {
 
   roundNumber() {
     if (this.questionIndex < 0) return 0;
-    return Math.floor(this.questionIndex / this.config.questionsPerRound) + 1;
+    return 1;
   }
 
   questionInRound() {
     if (this.questionIndex < 0) return 0;
-    return (this.questionIndex % this.config.questionsPerRound) + 1;
+    return this.questionIndex + 1;
   }
 
   addPlayer(nickname) {
@@ -141,13 +134,11 @@ class Game {
     if (this.bank.length < this.totalQuestions) {
       return {
         ok: false,
-        error: `Need at least ${this.totalQuestions} questions in questions.json.`,
+        error: `Need at least ${this.totalQuestions} people in questions.json.`,
       };
     }
 
-    this.questions = shuffle(this.bank)
-      .slice(0, this.totalQuestions)
-      .map(prepareQuestion);
+    this.questions = this.bank.slice(0, this.totalQuestions).map(prepareQuestion);
     this.questionIndex = -1;
     return this.nextQuestion();
   }
@@ -166,6 +157,7 @@ class Game {
     this.current = this.questions[this.questionIndex];
     this.answers = new Map();
     this.lastReveal = null;
+    this.answerLit = false;
     for (const player of this.players.values()) {
       player.lastPoints = 0;
       player.lastCorrect = null;
@@ -240,6 +232,15 @@ class Game {
       tallies,
       answered: this.answers.size,
     };
+    this.answerLit = false;
+    return { ok: true };
+  }
+
+  showCorrectAnswer() {
+    if (this.phase !== "reveal" || !this.current) {
+      return { ok: false, error: "Show the votes first." };
+    }
+    this.answerLit = true;
     return { ok: true };
   }
 
@@ -247,20 +248,27 @@ class Game {
     if (this.phase !== "reveal") {
       return { ok: false, error: "Reveal the answer first." };
     }
-    const finishedRound =
-      this.questionInRound() === this.config.questionsPerRound;
-    const lastQuestion = this.questionIndex + 1 >= this.questions.length;
-
-    if (finishedRound && !lastQuestion) {
-      this.phase = "leaderboard";
-      return { ok: true };
+    if (!this.answerLit) {
+      return { ok: false, error: "Light the correct answer first." };
     }
+    const lastQuestion = this.questionIndex + 1 >= this.questions.length;
     if (lastQuestion) {
       this.phase = "finished";
       this.current = null;
       return { ok: true };
     }
     return this.nextQuestion();
+  }
+
+  showLeaderboard() {
+    if (this.phase !== "reveal") {
+      return { ok: false, error: "Finish the question first." };
+    }
+    if (!this.answerLit) {
+      return { ok: false, error: "Light the correct answer first." };
+    }
+    this.phase = "leaderboard";
+    return { ok: true };
   }
 
   continueFromLeaderboard() {
@@ -299,10 +307,6 @@ class Game {
       joinedCount: this.players.size,
       players: this.playerList(),
       leaderboard: this.leaderboard(10),
-      round: this.roundNumber(),
-      rounds: this.config.rounds,
-      questionInRound: this.questionInRound(),
-      questionsPerRound: this.config.questionsPerRound,
       questionNumber: Math.max(0, this.questionIndex + 1),
       totalQuestions: this.totalQuestions,
       questionTimeSeconds: this.config.questionTimeSeconds,
@@ -312,8 +316,10 @@ class Game {
         ? {
             category: this.current.category,
             text: this.current.question,
+            image: this.current.image,
+            name: this.phase === "reveal" && this.answerLit ? this.current.name : null,
             options: this.current.options,
-            answer: this.phase === "reveal" ? this.current.answer : null,
+            answer: this.phase === "reveal" && this.answerLit ? this.current.answer : null,
           }
         : null,
       reveal: this.phase === "reveal" || this.phase === "leaderboard" || this.phase === "finished"
@@ -335,10 +341,6 @@ class Game {
       lastPoints: player ? player.lastPoints : 0,
       lastCorrect: player ? player.lastCorrect : null,
       playerCount: this.connectedPlayers().length,
-      round: this.roundNumber(),
-      rounds: this.config.rounds,
-      questionInRound: this.questionInRound(),
-      questionsPerRound: this.config.questionsPerRound,
       questionNumber: Math.max(0, this.questionIndex + 1),
       totalQuestions: this.totalQuestions,
       questionTimeSeconds: this.config.questionTimeSeconds,
@@ -351,7 +353,9 @@ class Game {
           : null,
       category: this.current ? this.current.category : null,
       correctIndex:
-        this.phase === "reveal" && this.current ? this.current.answer : null,
+        this.phase === "reveal" && this.answerLit && this.current ? this.current.answer : null,
+      correctName:
+        this.phase === "reveal" && this.answerLit && this.current ? this.current.name : null,
       leaderboard:
         this.phase === "leaderboard" || this.phase === "finished"
           ? this.leaderboard(10)

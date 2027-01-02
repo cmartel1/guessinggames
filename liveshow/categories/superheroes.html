@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guess the superhero | Guessing Games Live</title>
+  <meta property="og:title" content="Guessing Games Live">
+  <meta property="og:image" content="../og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/guess-board.css">
+</head>
+<body class="host-body person-body">
+  <header class="topbar">
+    <a class="brand" href="../liveshow.html" aria-label="GuessingGames.com show home">
+      <span class="brand-mark">GG</span>
+      GuessingGames
+      <span class="brand-domain">.com</span>
+    </a>
+    <div class="top-right">
+      <a class="secondary-btn back-btn" id="backBtn" href="../category.html">Back</a>
+      <a class="secondary-btn group-guess-btn" id="groupGuessBtn" href="../host.html">Group guess</a>
+      <button class="icon-button" id="fullscreenBtn" type="button" title="Fullscreen">⛶</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="category-strip" id="categoryStrip">
+      <button class="category-chip" id="guessTab" type="button">Guess the superhero</button>
+    </div>
+
+    <div class="person-board">
+      <section class="who-section" id="whoSection" aria-label="Guess the superhero">
+        <button class="who-side left" id="whoLeft" type="button" aria-label="Mark left side"></button>
+        <button class="who-side right" id="whoRight" type="button" aria-label="Mark right side"></button>
+        <div class="who-center" id="whoCenter">
+          <div class="who-mystery" id="whoMystery">?</div>
+          <img class="who-photo hidden" id="whoPhoto" alt="Placeholder Superhero">
+          <h1 class="hidden" id="whoTitle">Placeholder Superhero</h1>
+        </div>
+      </section>
+
+      <div class="contestant-row" id="contestantRow"></div>
+    </div>
+  </main>
+
+  <div class="edit-backdrop hidden" id="editBackdrop">
+    <form class="card edit-card" id="editForm">
+      <div class="eyebrow">Contestant</div>
+      <h2>Edit name and cash</h2>
+      <div class="field">
+        <label for="editName">Name</label>
+        <input id="editName" maxlength="24" required>
+      </div>
+      <div class="field">
+        <label for="editCash">Cash amount</label>
+        <input id="editCash" inputmode="decimal" required>
+      </div>
+      <div class="actions">
+        <button class="primary-btn" type="submit">Save</button>
+        <button class="secondary-btn" id="editCancel" type="button">Cancel</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    window.GUESS_BOARD_ANSWER = {
+      name: "Placeholder Superhero",
+      image: "placeholders/superheroes.svg",
+    };
+  </script>
+  <script src="../js/guess-board.js"></script>
+</body>
+</html>

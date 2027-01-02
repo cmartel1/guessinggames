@@ -785,6 +785,95 @@ button,input,textarea {
   gap:16px;
 }
 
+/* RECURRING GUESTS */
+
+.guest-row {
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.guest-grid {
+  display:flex;
+  flex-wrap:nowrap;
+  gap:18px 14px;
+  overflow-x:auto;
+  scroll-behavior:smooth;
+  scrollbar-width:none;
+  flex:1;
+  min-width:0;
+  padding-bottom:4px;
+}
+
+.guest-grid::-webkit-scrollbar {
+  display:none;
+}
+
+.guest-arrow {
+  flex:0 0 auto;
+  width:40px;
+  height:40px;
+  border:0;
+  border-radius:50%;
+  background:var(--surface);
+  color:var(--text);
+  cursor:pointer;
+  display:grid;
+  place-items:center;
+  font-size:16px;
+}
+
+.guest-arrow:hover {
+  color:var(--accent);
+}
+
+.guest-card {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+  flex:0 0 132px;
+  width:132px;
+  min-width:132px;
+  text-align:center;
+  color:inherit;
+}
+
+.guest-photo,
+.guest-missing {
+  width:100%;
+  aspect-ratio:1;
+  border-radius:16px;
+  overflow:hidden;
+  background:var(--surface);
+}
+
+.guest-photo img {
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:cover;
+}
+
+.guest-missing {
+  display:grid;
+  place-items:center;
+  padding:12px;
+  color:var(--muted);
+  font-size:13px;
+  font-weight:500;
+  line-height:1.35;
+}
+
+.guest-name {
+  font-size:14px;
+  font-weight:700;
+}
+
+a.guest-card:hover .guest-name {
+  color:var(--accent);
+}
+
 .short-card .thumb {
   aspect-ratio:9/14;
   border-radius:12px;
@@ -1022,6 +1111,12 @@ button,input,textarea {
     grid-template-columns:repeat(3,minmax(0,1fr));
   }
 
+  .guest-card {
+    flex-basis:120px;
+    width:120px;
+    min-width:120px;
+  }
+
   .channel-panel {
     grid-template-columns:1fr;
   }
@@ -1137,6 +1232,12 @@ button,input,textarea {
   .shorts-grid {
     grid-template-columns:repeat(2,minmax(0,1fr));
     gap:12px;
+  }
+
+  .guest-card {
+    flex-basis:108px;
+    width:108px;
+    min-width:108px;
   }
 
   .contact-form {
@@ -1741,6 +1842,125 @@ button,input,textarea {
 
     </section>
 
+    <!-- RECURRING GUESTS -->
+
+    <section class="section" id="guests">
+
+      <div class="section-head">
+
+        <h2 class="section-title">
+
+          <i
+            class="fas fa-play"
+            style="color:#ff0033;margin-right:7px"
+          ></i>
+
+          Recurring Guests
+
+        </h2>
+
+      </div>
+
+      <div class="guest-row">
+
+      <div class="guest-grid" id="guest-row">
+
+        <a
+          class="guest-card filter-item"
+          data-category="videos"
+          href="sadiq.html"
+        >
+          <div class="guest-photo">
+            <img src="images/sadiq.png" alt="Sadiq">
+          </div>
+          <div class="guest-name">Sadiq</div>
+        </a>
+
+        <div class="guest-card filter-item" data-category="videos">
+          <div class="guest-photo">
+            <img src="images/j.jpg" alt="J">
+          </div>
+          <div class="guest-name">J</div>
+        </div>
+
+        <div class="guest-card filter-item" data-category="videos">
+          <div class="guest-photo">
+            <img src="images/lilian.png" alt="Lilian">
+          </div>
+          <div class="guest-name">Lilian</div>
+        </div>
+
+        <div class="guest-card filter-item" data-category="videos">
+          <div class="guest-photo">
+            <img src="images/ava.png" alt="Ava">
+          </div>
+          <div class="guest-name">Ava</div>
+        </div>
+
+        <div class="guest-card filter-item" data-category="videos">
+          <div class="guest-photo">
+            <img src="images/nick.png" alt="Nick">
+          </div>
+          <div class="guest-name">Nick</div>
+        </div>
+
+        <div class="guest-card filter-item" data-category="videos">
+          <div class="guest-photo">
+            <img src="images/ady.png" alt="Ady">
+          </div>
+          <div class="guest-name">Ady</div>
+        </div>
+
+        <div class="guest-card filter-item" data-category="videos">
+          <div class="guest-photo">
+            <img src="images/timmy.png" alt="Timmy">
+          </div>
+          <div class="guest-name">Timmy</div>
+        </div>
+
+        <div class="guest-card filter-item" data-category="videos">
+          <div class="guest-photo">
+            <img src="images/cassidy.png" alt="Cassidy">
+          </div>
+          <div class="guest-name">Cassidy</div>
+        </div>
+
+        <div class="guest-card filter-item" data-category="videos">
+          <div class="guest-photo">
+            <img src="images/tyler.png" alt="Tyler">
+          </div>
+          <div class="guest-name">Tyler</div>
+        </div>
+
+        <div class="guest-card filter-item" data-category="videos">
+          <div class="guest-photo">
+            <img src="images/addie.jpg" alt="Addie">
+          </div>
+          <div class="guest-name">Addie</div>
+        </div>
+
+        <div class="guest-card filter-item" data-category="videos">
+          <div class="guest-photo">
+            <img src="images/jorge.jpg" alt="Jorge">
+          </div>
+          <div class="guest-name">Jorge</div>
+        </div>
+
+      </div>
+
+      <button
+        type="button"
+        class="guest-arrow"
+        id="guest-arrow"
+        aria-label="See more guests"
+      >
+        <i class="fas fa-chevron-right"></i>
+      </button>
+
+      </div>
+
+    </section>
+
     <!-- BRAND PARTNERSHIPS -->
 
     <section
@@ -2209,6 +2429,19 @@ chips.forEach(chip => {
   });
 
 });
+
+const guestRow = document.getElementById("guest-row");
+const guestArrow = document.getElementById("guest-arrow");
+
+if (guestRow && guestArrow) {
+  guestArrow.addEventListener("click", () => {
+    const card = guestRow.querySelector(".guest-card");
+    const styles = getComputedStyle(guestRow);
+    const gap = parseFloat(styles.columnGap || styles.gap) || 14;
+    const step = card ? card.getBoundingClientRect().width + gap : 146;
+    guestRow.scrollBy({ left: step * 3, behavior: "smooth" });
+  });
+}
 
 /* SEARCH */
 

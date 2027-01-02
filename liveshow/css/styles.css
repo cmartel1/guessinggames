@@ -369,6 +369,39 @@ body.host-play main {
   margin: 8px 0 24px;
 }
 
+.person-photo {
+  display: block;
+  width: min(100%, 520px);
+  max-height: min(62vh, 560px);
+  object-fit: cover;
+  margin: 8px auto 20px;
+  border-radius: 24px;
+  background: #111;
+}
+
+.image-crop {
+  width: min(100%, 520px);
+  margin: 8px auto 20px;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #111;
+}
+
+.image-crop .person-photo {
+  margin: 0;
+  width: 100%;
+}
+
+.person-photo.difficulty-2 { filter: contrast(1.08) saturate(1.05); }
+.person-photo.difficulty-3 { filter: blur(0.6px) contrast(1.1); }
+.person-photo.difficulty-4 { filter: blur(1.2px) contrast(1.12); transform: scale(1.08); }
+.person-photo.difficulty-5 { filter: blur(2px) saturate(0.85); transform: scale(1.16); }
+.person-photo.difficulty-6 { filter: blur(3px) grayscale(0.35); transform: scale(1.24); }
+.person-photo.difficulty-7 { filter: blur(4.5px) grayscale(0.55) contrast(1.15); transform: scale(1.32); }
+.person-photo.difficulty-8 { filter: blur(6.5px) grayscale(0.75); transform: scale(1.42); }
+.person-photo.difficulty-9 { filter: blur(9px) grayscale(0.9) contrast(1.25); transform: scale(1.55); }
+.person-photo.difficulty-10 { filter: blur(12px) grayscale(1) contrast(1.35); transform: scale(1.7); }
+
 .option-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -404,7 +437,18 @@ body.host-play main {
 .option.c { background: var(--c); }
 .option.d { background: var(--d); }
 
-.option.correct { outline: 4px solid #0f0f0f; }
+.option.correct {
+  background: var(--good);
+  outline: 4px solid #0f0f0f;
+}
+.option.locked-in {
+  background: #1565c0;
+  outline: 4px solid #0b3d91;
+}
+.option.wrong {
+  background: var(--bad);
+  outline: 4px solid #0f0f0f;
+}
 .option.dim { opacity: .45; }
 
 .tally {
@@ -455,6 +499,13 @@ body.play-body main {
   font-weight: 900;
 }
 
+.play-person-photo {
+  width: min(100%, 280px);
+  max-height: min(36vh, 280px);
+  margin: 4px auto 12px;
+  border-radius: 18px;
+}
+
 .play-options {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -465,6 +516,11 @@ body.play-body main {
   min-height: 120px;
   font-size: 20px;
   justify-content: flex-start;
+}
+
+#playPoints {
+  margin: 0 0 12px;
+  text-align: center;
 }
 
 .result-banner {
@@ -478,6 +534,230 @@ body.play-body main {
 .result-banner.good { background: var(--good); }
 .result-banner.bad { background: var(--bad); }
 .result-banner.wait { background: var(--accent); }
+
+body.host-body {
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+body.host-body .topbar {
+  height: 52px;
+  flex: 0 0 auto;
+  padding: 0 18px;
+}
+
+body.host-body main {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: min(100%, 1280px);
+  margin: 0 auto;
+  padding: 8px 20px 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+body.host-body section {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+body.host-body .footer { display: none; }
+
+body.host-body h1 {
+  font-size: clamp(28px, 4.4vw, 44px);
+}
+
+body.host-body .subtitle {
+  margin: 8px 0 12px;
+  font-size: 14px;
+}
+
+body.host-body .eyebrow { margin-bottom: 6px; }
+
+body.host-body .card {
+  max-width: 980px;
+  padding: 14px 16px;
+}
+
+body.host-body .qr-wrap img { max-width: 180px; }
+
+body.host-body .player-count { font-size: clamp(32px, 5vw, 52px); }
+
+body.host-body .question-meta {
+  margin-bottom: 4px;
+  align-items: center;
+}
+
+body.host-body .question-meta .secondary-btn {
+  padding: 6px 14px;
+  font-size: 13px;
+}
+
+body.host-body .timer {
+  font-size: clamp(28px, 4.4vw, 42px);
+  line-height: 1;
+}
+
+.photo-missing {
+  margin: 12px auto;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+body.host-body .person-photo {
+  width: min(100%, 360px);
+  max-height: min(46vh, 340px);
+  margin: 4px auto 8px;
+  border-radius: 18px;
+}
+
+body.host-body #questionView.revealing .timer,
+body.host-body #questionView.revealing #categoryLabel {
+  display: none;
+}
+
+body.host-body #questionView.revealing .person-photo {
+  width: min(100%, 340px);
+  max-height: min(38vh, 290px);
+  margin: 8px auto 12px;
+}
+
+body.host-body #questionView.revealing .option-grid {
+  flex: 0 0 auto;
+  width: min(100%, 1040px);
+  gap: 12px;
+}
+
+body.host-body #questionView.revealing .option {
+  min-height: 76px;
+  padding: 12px 18px;
+  font-size: clamp(18px, 2vw, 24px);
+  border-radius: 16px;
+}
+
+body.host-body #questionView.revealing .option .letter {
+  width: 34px;
+  height: 34px;
+  font-size: 16px;
+}
+
+body.host-body #questionView.revealing .tally {
+  font-size: 18px;
+}
+
+body.host-body #questionView.revealing #revealActions {
+  margin-top: auto;
+  padding-top: 28px;
+  margin-bottom: 4px;
+}
+
+body.host-body .question-text {
+  font-size: clamp(20px, 3vw, 32px);
+  margin: 2px 0 8px;
+}
+
+body.host-body .option-grid {
+  width: min(100%, 980px);
+  margin: 0 auto;
+  gap: 8px;
+}
+
+body.host-body .option {
+  min-height: 52px;
+  padding: 8px 12px;
+  font-size: clamp(14px, 1.7vw, 20px);
+  border-radius: 14px;
+}
+
+body.host-body .option .letter {
+  width: 28px;
+  height: 28px;
+  font-size: 14px;
+}
+
+body.host-body .tally { font-size: 16px; }
+
+body.host-body .actions {
+  margin-top: 8px;
+  flex: 0 0 auto;
+}
+
+body.host-body .primary-btn,
+body.host-body .secondary-btn {
+  padding: 10px 22px;
+  font-size: 15px;
+}
+
+body.host-body #boardView {
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+body.host-body #boardView h1 {
+  font-size: clamp(34px, 5vw, 52px);
+  margin: 0;
+}
+
+body.host-body #boardView .subtitle {
+  font-size: clamp(15px, 2vh, 18px);
+  margin: 2px 0 10px;
+}
+
+body.host-body #boardView .card {
+  margin: 0;
+  width: min(100%, 720px);
+  max-width: 720px;
+  padding: 16px 24px 14px;
+}
+
+body.host-body #boardView .leaderboard {
+  table-layout: fixed;
+}
+
+body.host-body #boardView .leaderboard th:first-child,
+body.host-body #boardView .leaderboard td:first-child {
+  width: 22%;
+}
+
+body.host-body #boardView .leaderboard td.score,
+body.host-body #boardView .leaderboard th.score {
+  width: 26%;
+}
+
+body.host-body #boardView .leaderboard th,
+body.host-body #boardView .leaderboard td {
+  padding: clamp(7px, 1.05vh, 12px) 10px;
+  font-size: clamp(20px, 2.6vh, 26px);
+  font-weight: 700;
+}
+
+body.host-body #boardView .leaderboard th {
+  font-size: 13px;
+  font-weight: 800;
+}
+
+@media (max-width: 600px) {
+  body.host-body #boardView .card {
+    width: 100%;
+    max-width: none;
+    padding: 14px 16px 12px;
+  }
+
+  body.host-body #boardView .leaderboard th,
+  body.host-body #boardView .leaderboard td {
+    font-size: 22px;
+    padding: 10px 8px;
+  }
+}
+
+body.host-body .error { min-height: 0; margin-top: 6px; }
 
 @media (max-width: 800px) {
   .lobby-layout { grid-template-columns: 1fr; }

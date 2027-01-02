@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Superman",
+    "image": "",
+    "options": ["Batman", "Superman", "Aquaman", "Flash"],
+    "answer": 1
+  },
+  {
+    "name": "Batman",
+    "image": "",
+    "options": ["Batman", "Iron Man", "Black Panther", "Robin"],
+    "answer": 0
+  },
+  {
+    "name": "Spider-Man",
+    "image": "",
+    "options": ["Ant-Man", "Spider-Man", "Deadpool", "Venom"],
+    "answer": 1
+  },
+  {
+    "name": "Wonder Woman",
+    "image": "",
+    "options": ["Captain Marvel", "Supergirl", "Wonder Woman", "Storm"],
+    "answer": 2
+  },
+  {
+    "name": "Iron Man",
+    "image": "",
+    "options": ["Iron Man", "War Machine", "Vision", "Ultron"],
+    "answer": 0
+  },
+  {
+    "name": "Captain America",
+    "image": "",
+    "options": ["Captain America", "Captain Marvel", "Winter Soldier", "Hawkeye"],
+    "answer": 0
+  },
+  {
+    "name": "Hulk",
+    "image": "",
+    "options": ["Thing", "Hulk", "Abomination", "Green Lantern"],
+    "answer": 1
+  },
+  {
+    "name": "Thor",
+    "image": "",
+    "options": ["Loki", "Odin", "Thor", "Heimdall"],
+    "answer": 2
+  },
+  {
+    "name": "Black Panther",
+    "image": "",
+    "options": ["Black Panther", "Blade", "Falcon", "Black Bolt"],
+    "answer": 0
+  },
+  {
+    "name": "Aquaman",
+    "image": "",
+    "options": ["Namor", "Aquaman", "Ocean Master", "Aqualad"],
+    "answer": 1
+  }
+]

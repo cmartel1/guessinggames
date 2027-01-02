@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Zemily",
+    "image": "../images/Zemily.png",
+    "options": ["Zoe", "Zella", "Zemily", "Zariana"],
+    "answer": 2
+  },
+  {
+    "name": "Savvy",
+    "image": "../images/savvy.jpg",
+    "options": ["Sarah", "Savvy", "Sofie", "Sunny"],
+    "answer": 1
+  },
+  {
+    "name": "Legend",
+    "image": "../images/legend.png",
+    "options": ["Leo", "Lev", "Luke", "Legend"],
+    "answer": 3
+  },
+  {
+    "name": "Pearl",
+    "image": "../images/pearl.png",
+    "options": ["Ruby", "Jade", "Pearl", "Diamond"],
+    "answer": 2
+  },
+  {
+    "name": "Katie",
+    "image": "../images/katie.jpg",
+    "options": ["Katie", "Tiffany", "Sophia", "Megan"],
+    "answer": 0
+  },
+  {
+    "name": "J",
+    "image": "../images/j.jpg",
+    "options": ["James", "John", "Joe", "J"],
+    "answer": 3
+  },
+  {
+    "name": "September",
+    "image": "../images/september.png",
+    "options": ["April", "June", "September", "December"],
+    "answer": 2
+  },
+  {
+    "name": "Indya",
+    "image": "../images/indya.png",
+    "options": ["China", "Indya", "Georgia", "Jordan"],
+    "answer": 1
+  },
+  {
+    "name": "Tyler",
+    "image": "../images/tyler.png",
+    "options": ["Tanner", "Thomas", "Trevor", "Tyler"],
+    "answer": 3
+  },
+  {
+    "name": "Lyric",
+    "image": "../images/lyric.png",
+    "options": ["Harmony", "Melody", "Lyric", "Rhythm"],
+    "answer": 2
+  }
+]
